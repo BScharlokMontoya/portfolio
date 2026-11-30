@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { CodeXml } from 'lucide-react'
 import { geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
@@ -83,10 +84,11 @@ const waveRows = Array.from({ length: 34 }, (_, row) => {
 })
 
 export function Waves() {
+  const gradientId = useId()
   return (
     <svg className="waves" viewBox="0 0 1775 560" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id="wave-color">
+        <linearGradient id={gradientId}>
           <stop stopColor="#123aff" />
           <stop offset=".16" stopColor="#00d4ff" />
           <stop offset=".36" stopColor="#135aff" />
@@ -97,7 +99,7 @@ export function Waves() {
         </linearGradient>
       </defs>
       {waveRows.map((path, index) => (
-        <g key={path} fill="none" stroke="url(#wave-color)">
+        <g key={path} fill="none" stroke={'url(#' + gradientId + ')'}>
           <path d={path} opacity={.66 - index * .015} strokeWidth={index < 3 ? 1.4 : .65} />
           <path d={path} opacity={.87 - index * .018} strokeWidth={index < 6 ? 1.7 : 1.05} strokeDasharray=".8 7.6" strokeDashoffset={index * 2.2} />
         </g>

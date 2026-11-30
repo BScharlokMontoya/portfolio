@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, CodeXml, Download, Globe, Mail, Menu, Rocket, X } from 'lucide-react'
 import { Portrait, Waves } from './Visuals'
+import { ProjectCatalog, ProjectDetail, ProjectsSection } from './projects/Projects'
 
 const asset = (path: string) => import.meta.env.BASE_URL + path
-const futureSections = ['Proyectos', 'Tecnologías', 'Experiencia', 'Formación', 'Sobre mí', 'Contacto']
-const pendingProjects = 'Los proyectos se publicarán en una próxima fase.'
+const futureSections = ['Tecnologías', 'Experiencia', 'Formación', 'Sobre mí', 'Contacto']
 
 function CvLink({ compact = false }: { compact?: boolean }) {
   return (
@@ -15,7 +15,7 @@ function CvLink({ compact = false }: { compact?: boolean }) {
   )
 }
 
-function Header() {
+function Header({ projectsActive }: { projectsActive: boolean }) {
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
 
@@ -39,7 +39,8 @@ function Header() {
           <span><strong>Brahyam Scharlok</strong><small>Software Developer</small></span>
         </a>
         <nav id="site-nav" className={open ? 'site-nav is-open' : 'site-nav'} aria-label="Navegación principal">
-          <a className="current" href="#inicio" aria-current="location" onClick={() => setOpen(false)}>Inicio</a>
+          <a className={projectsActive ? undefined : 'current'} href="#inicio" aria-current={projectsActive ? undefined : 'location'} onClick={() => setOpen(false)}>Inicio</a>
+          <a className={projectsActive ? 'current' : undefined} href="#proyectos" aria-current={projectsActive ? 'location' : undefined} onClick={() => setOpen(false)}>Proyectos</a>
           {futureSections.map((label) => <span key={label} aria-disabled="true" title="Disponible en una próxima fase">{label}</span>)}
         </nav>
         <CvLink compact />
@@ -65,12 +66,50 @@ function SocialLinks() {
 }
 
 export function Portfolio() {
-  const [projectsMessage, setProjectsMessage] = useState('')
+  const [hash, setHash] = useState(() => window.location.hash)
+  const [atProjects, setAtProjects] = useState(false)
+  const projectPage = hash === '#/proyectos' || hash.startsWith('#/proyectos/')
+  const slug = hash.startsWith('#/proyectos/') ? hash.slice('#/proyectos/'.length) : undefined
+
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  useEffect(() => {
+    if (projectPage) {
+      window.scrollTo(0, 0)
+      document.getElementById('project-heading')?.focus({ preventScroll: true })
+    } else if (hash === '#proyectos') {
+      document.getElementById('proyectos')?.scrollIntoView()
+      document.getElementById('project-heading')?.focus({ preventScroll: true })
+    } else if (hash === '#inicio') {
+      window.scrollTo(0, 0)
+    }
+  }, [hash, projectPage])
+
+  useEffect(() => {
+    if (projectPage) return
+    const observeScroll = () => {
+      const top = document.getElementById('proyectos')?.getBoundingClientRect().top ?? Infinity
+      const headerHeight = document.querySelector('.site-header')?.clientHeight ?? 0
+      setAtProjects(top <= headerHeight + 48)
+    }
+    observeScroll()
+    window.addEventListener('scroll', observeScroll, { passive: true })
+    window.addEventListener('resize', observeScroll)
+    return () => {
+      window.removeEventListener('scroll', observeScroll)
+      window.removeEventListener('resize', observeScroll)
+    }
+  }, [projectPage])
   return (
     <>
-      <a className="skip-link" href="#inicio">Saltar al contenido</a>
-      <Header />
+      <a className="skip-link" href={projectPage ? hash : '#inicio'} onClick={event => { if (projectPage) { event.preventDefault(); document.getElementById('inicio')?.focus() } }}>Saltar al contenido</a>
+      <Header projectsActive={projectPage || atProjects} />
       <main id="inicio" tabIndex={-1}>
+        {projectPage ? (slug === undefined ? <ProjectCatalog /> : <ProjectDetail slug={slug} />) : <>
         <section className="hero" aria-labelledby="hero-title">
           <Waves />
           <div className="hero-inner">
@@ -80,17 +119,19 @@ export function Portfolio() {
               <p className="role">Software Developer <span aria-hidden="true">/</span> <em>Full Stack</em></p>
               <p className="description">Desarrollo soluciones tecnológicas que optimizan procesos, conectan personas y generan valor real en los negocios.</p>
               <div className="actions">
-                <button type="button" className="projects-button" onClick={() => setProjectsMessage(projectsMessage ? '' : pendingProjects)} aria-expanded={Boolean(projectsMessage)} aria-controls="project-status">
+                <a className="projects-button" href="#proyectos">
                   <Rocket aria-hidden="true" /> Ver mis proyectos <ArrowRight aria-hidden="true" />
-                </button>
+                </a>
                 <CvLink />
               </div>
               <SocialLinks />
-              <p id="project-status" className="project-status" role="status">{projectsMessage}</p>
+              <p className="project-status" aria-hidden="true" />
             </div>
             <Portrait />
           </div>
         </section>
+        <ProjectsSection />
+        </>}
       </main>
     </>
   )
