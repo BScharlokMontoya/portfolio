@@ -24,4 +24,4 @@ Los proyectos se editan en `src/projects/data.ts`. Para incorporar una imagen, g
 | Gestión de Turnos | `PM3-BScharlokMontoya`, `6e21fc6` | Acceso y registro de la interfaz ejecutada localmente. Las vistas que requieren sesión y una demostración pública quedan pendientes. |
 | Otros proyectos | `PM4BE-BScharlokMontoya`, `PM2-BScharlokMontoya`, `proyecto_gestion_profesoral1` y este repositorio | Código y dependencias de los cuatro proyectos de catálogo. Captura de acceso público para Gestión Profesoral. |
 
-Las capturas se obtuvieron de interfaces reales y de evidencia original de los proyectos. Las tarjetas usan un marco de portátil en CSS. Los proyectos de catálogo sin captura muestran un espacio reservado.
+Las capturas se obtuvieron de interfaces reales y de evidencia original de los proyectos. Las tarjetas usan un marco de portátil en SVG. Los proyectos de catálogo sin captura muestran un espacio reservado.

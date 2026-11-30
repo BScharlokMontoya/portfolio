@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Braces, CodeXml, Database, ExternalLink, Heart, Layers3, LayoutGrid, Monitor, Plane, Play, Search, TrendingUp, Users, Wrench, X, Zap } from 'lucide-react'
 import { Waves } from '../Visuals'
 import { projects, areas, type Project, type ProjectMedia, type Technology } from './data'
@@ -44,17 +44,50 @@ function TechnologyBadge({ technology }: { technology: Technology }) {
 }
 
 function ProjectMockup({ project }: { project: Project }) {
-  return <div className="project-mockup">
-    <div className="laptop-screen">
-      {project.mainImage
-        ? <img src={asset(project.mainImage.src)} alt={project.mainImage.alt} loading="lazy" decoding="async" />
-        : <div className="laptop-placeholder"><Monitor aria-hidden="true" />Captura pendiente</div>}
-    </div>
-    <div className="laptop-base" aria-hidden="true">
-      <div className="laptop-deck"><span className="laptop-keyboard" /><span className="laptop-trackpad" /></div>
-      <div className="laptop-front" />
-    </div>
-  </div>
+  const id = useId()
+  const paint = (name: string) => 'url(#' + id + name + ')'
+
+  return <svg className="project-mockup" viewBox="0 0 310 184" role="img" aria-label={project.mainImage?.alt ?? 'Captura pendiente'}>
+    <defs>
+      <linearGradient id={id + 'rim'} x2="1" y2="1">
+        <stop stopColor="#f9f4ed" /><stop offset=".21" stopColor="#7b828a" />
+        <stop offset=".53" stopColor="#343a44" /><stop offset=".77" stopColor="#e4e8ed" />
+        <stop offset="1" stopColor="#87939f" />
+      </linearGradient>
+      <linearGradient id={id + 'glass'} x2=".8" y2="1">
+        <stop stopColor="#191b20" /><stop offset=".47" stopColor="#050609" /><stop offset="1" stopColor="#171d27" />
+      </linearGradient>
+      <linearGradient id={id + 'deck'} y2="1" x2="0">
+        <stop stopColor="#121821" /><stop offset=".55" stopColor="#58626e" /><stop offset="1" stopColor="#adb6be" />
+      </linearGradient>
+      <linearGradient id={id + 'edge'} y2="1" x2="0">
+        <stop stopColor="#f2f4f8" /><stop offset=".25" stopColor="#aab4c0" />
+        <stop offset=".65" stopColor="#5b6571" /><stop offset="1" stopColor="#202935" />
+      </linearGradient>
+      <radialGradient id={id + 'light'}>
+        <stop stopColor="#29baff" stopOpacity=".64" /><stop offset="1" stopColor="#0066ff" stopOpacity="0" />
+      </radialGradient>
+      <clipPath id={id + 'display'}>
+        <path d="M25 15 251 24 271 152 45 160Z" />
+      </clipPath>
+    </defs>
+    <ellipse cx="154" cy="169" rx="153" ry="14" fill={paint('light')} />
+    <path d="M14 14Q13 5 23 5L248 15Q256 15 258 23L279 154 40 167Z" fill={paint('glass')} stroke={paint('rim')} strokeWidth="1.8" />
+    <g clipPath={paint('display')}>
+      <foreignObject width="230" height="151" transform="matrix(.9826 .0398 .1325 .957 25 15)">
+        {project.mainImage
+          ? <img className="laptop-display" src={asset(project.mainImage.src)} alt="" loading="lazy" decoding="async" />
+          : <div className="laptop-placeholder"><Monitor aria-hidden="true" />Captura pendiente</div>}
+      </foreignObject>
+    </g>
+    <circle cx="137" cy="14" r="1.15" fill="#4d5762" />
+    <path d="M42 164 278 153 305 158 62 169Z" fill={paint('deck')} />
+    <path d="M52 165 271 155 282 157 66 167Z" fill="#10151e" />
+    <path d="M41 166 303 157Q308 157 307 160L298 164 64 173Q45 173 41 169Z" fill={paint('edge')} />
+    <path d="M42 167 302 158" fill="none" stroke="#f4f7fa" strokeOpacity=".83" strokeWidth=".7" />
+    <path d="M49 169h3m3 0h5m3-.25h5" stroke="#161d25" strokeWidth="1.45" strokeLinecap="round" />
+    <path d="m164 163 26-1-.75 1.4-23.5.9Z" fill="#6e7784" />
+  </svg>
 }
 
 function ProjectActions({ project, detail = false }: { project: Project; detail?: boolean }) {
