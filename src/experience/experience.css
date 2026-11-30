@@ -21,10 +21,21 @@
 .experience-panel-heading h3 span { margin:.15rem 0; padding:.32em .8em; border:1px solid #00a7cd; border-radius:100vmax; color:#64f5ff; font:600 clamp(.68rem,.86vw,.9rem)/1.15 var(--display); letter-spacing:0; }
 .experience-panel-heading p { margin:.15rem 0 0; font-size:clamp(.8rem,.92vw,.99rem); line-height:1.24; }
 
-.experience-timeline { position:relative; display:grid; gap:.67rem; margin:0; padding:0 0 0 clamp(1.2rem,3.55vw,3.6rem); list-style:none; }
-.experience-timeline > li:not(:last-child)::after { content:""; position:absolute; left:calc(clamp(.27rem,1.68vw,1.8rem) - clamp(1.2rem,3.55vw,3.6rem)); top:2.1rem; bottom:-2.77rem; width:2px; background:#00d2ff; box-shadow:0 0 9px #008fdb; }
+.experience-timeline {
+  --timeline-gap:.67rem;
+  --timeline-inset:clamp(1.2rem,3.55vw,3.6rem);
+  --timeline-axis:calc(clamp(.27rem,1.68vw,1.8rem) - var(--timeline-inset));
+  display:grid;
+  gap:var(--timeline-gap);
+  margin:0;
+  padding:0 0 0 var(--timeline-inset);
+  list-style:none;
+}
 .experience-timeline > li { position:relative; min-width:0; }
-.experience-timeline > li::before { content:""; position:absolute; left:calc(clamp(.27rem,1.68vw,1.8rem) - clamp(1.2rem,3.55vw,3.6rem)); top:1.65rem; z-index:1; width:.92rem; height:.92rem; transform:translateX(-44%); border:1px solid #a4ffff; border-radius:50%; background:#00d5f4; box-shadow:0 0 11px #00bfff, inset 0 0 0 2px #00758e; }
+.experience-timeline > li::after { content:""; position:absolute; left:var(--timeline-axis); top:0; bottom:calc(-1 * var(--timeline-gap)); width:2px; transform:translateX(-50%); background:#00d2ff; box-shadow:0 0 9px #008fdb; }
+.experience-timeline > li:first-child::after { top:50%; }
+.experience-timeline > li:last-child::after { bottom:50%; }
+.experience-timeline > li::before { content:""; position:absolute; left:var(--timeline-axis); top:50%; z-index:1; width:.92rem; height:.92rem; transform:translate(-50%,-50%); border:1px solid #a4ffff; border-radius:50%; background:#00d5f4; box-shadow:0 0 11px #00bfff, inset 0 0 0 2px #00758e; }
 .experience-revealed .experience-job { animation:experience-enter .35s ease both; }
 .experience-revealed::before { animation:experience-dot .65s ease both; }
 @keyframes experience-enter { from { opacity:.72; translate:0 4px; } to { opacity:1; translate:0; } }
