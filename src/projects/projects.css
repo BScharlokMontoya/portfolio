@@ -34,14 +34,17 @@
 .project-category svg { width: 1.45em; height: 1.45em; color: #51edff; }
 .project-card[data-project="la-magia-es-el-amor"] .project-category svg { color: #ff7298; }
 
-.project-card-body { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .92fr); gap: clamp(.4rem, 1vw, 1.2rem); align-items: center; margin-block: .9rem .65rem; flex: 1; }
+.project-card-body { display: grid; grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr); gap: clamp(.4rem, 1vw, 1.2rem); align-items: start; margin-block: .9rem .65rem; flex: 1; }
 .project-card-body h4 { margin: 0 0 .28em; font: 700 clamp(.93rem, 1.14vw, 1.3rem)/1.13 var(--display); letter-spacing: -.035em; }
 .project-card-body p { margin: 0; font-size: clamp(.79rem, .92vw, 1rem); line-height: 1.23; }
 
-.project-mockup { display: block; width: 100%; height: auto; min-width: 0; overflow: visible; filter: drop-shadow(0 5px 5px #001327); }
-.laptop-display { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-.laptop-placeholder { display: grid; place-content: center; justify-items: center; gap: .3em; height: 100%; color: #c0d8e9; font-size: 15px; background: radial-gradient(ellipse at 50% 100%, #0a2a49, #061424 80%); }
-.laptop-placeholder svg { color: #56d7eb; width: 1.4em; height: 1.4em; }
+.project-preview-container { min-width: 0; }
+.project-preview { display: grid; place-items: center; width: 100%; aspect-ratio: 1.49; overflow: hidden; border: 1px solid var(--cyan); border-radius: clamp(.65rem, 1.15vw, 1.05rem); background: #041324; box-shadow: 0 0 12px #00bfff72, inset 0 0 8px #00d5f342; cursor: zoom-in; transition: box-shadow 180ms ease, border-color 180ms ease; }
+.project-preview img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; transition: transform 210ms ease; }
+.project-preview:hover, .project-preview:focus-visible { border-color: #91f8ff; box-shadow: 0 0 15px #00cdff8c, inset 0 0 8px #00d5f366; }
+.project-preview:hover img { transform: scale(1.035); }
+.project-preview--pending { align-content: center; gap: .4em; color: #b8def0; font-size: .85rem; cursor: default; }
+.project-preview--pending svg { width: 1.4em; height: 1.4em; color: var(--cyan); }
 
 .project-technologies { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .9rem; padding: 0; list-style: none; }
 .technology-badge { display: inline-flex; align-items: center; gap: .35em; font-size: clamp(.69rem, .82vw, .88rem); border-radius: .7rem; padding: .52em .72em; line-height: 1.1; background: linear-gradient(165deg,#18334b,#061322 87%); box-shadow: inset 0 -4px 10px #1f446061; transition: background 160ms ease; }
@@ -88,15 +91,22 @@
 .detail-gallery button { width: 100%; height: 100%; overflow: hidden; display: flex; flex-direction: column; align-items: stretch; gap: .45rem; text-align: left; cursor: zoom-in; border: 1px solid #2b7ea1; border-radius: .6rem; background: #041322; }
 .detail-gallery img { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top; }
 .detail-gallery span { padding: .15rem .6rem .65rem; }
-.gallery-dialog { margin: auto; max-width: min(96vw, 1450px); max-height: 95svh; overflow: auto; padding: .6rem; background: #041322; border: 1px solid var(--cyan); border-radius: .8rem; }
-.gallery-dialog::backdrop { background: #01060eea; }
-.gallery-dialog button { display: flex; margin: 0 0 .45rem auto; cursor: pointer; padding: .3rem; }
-.gallery-dialog img { display: block; max-height: 83svh; object-fit: contain; }
+.gallery-dialog { margin: auto; max-width: min(95vw, 1450px); max-height: 94svh; overflow: auto; padding: 0; background: #041322; border: 1px solid var(--cyan); border-radius: .8rem; }
+.gallery-dialog::backdrop { background: #01060ee3; }
+.gallery-dialog-content { padding: clamp(.6rem, 2vw, 1rem); }
+.gallery-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .65rem; }
+.gallery-dialog-header h2 { font: 700 clamp(1rem, 2.1vw, 1.45rem)/1.15 var(--display); color: var(--white); }
+.gallery-dialog button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; color: var(--white); border: 1px solid #30728b; border-radius: .6rem; cursor: pointer; }
+.gallery-dialog img { display: block; max-width: 100%; max-height: 78svh; object-fit: contain; margin-inline: auto; }
+
 .detail-navigation { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-top: 1.2rem; }
 
 @media (max-width: 1100px) {
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .projects-shell { width: 94%; }
+}
+@media (min-width: 651px) and (max-width: 820px) {
+  .project-card-body { grid-template-columns: minmax(0, 1fr); align-content: start; }
 }
 @media (max-width: 650px) {
   .projects-section { padding-top: 1.5rem; }
@@ -104,11 +114,11 @@
   .project-grid, .detail-intro, .detail-blocks { grid-template-columns: minmax(0, 1fr); }
   .project-card { padding: 1rem; }
   .project-card-body { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
-  .project-card .project-mockup { width: min(100%, 320px); margin-inline: auto; }
   .project-card-body p { font-size: .93rem; }
   .project-button { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .projects-wave .waves, .project-card-enter { animation: none; }
+  .project-preview:hover img { transform: none; }
   .project-card:hover, .project-card:focus-within { transform: none; }
 }

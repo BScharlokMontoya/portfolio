@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { ArrowLeft, ArrowRight, Braces, CodeXml, Database, ExternalLink, Heart, Layers3, LayoutGrid, Monitor, Plane, Play, Search, TrendingUp, Users, Wrench, X, Zap } from 'lucide-react'
 import { Waves } from '../Visuals'
 import { projects, areas, type Project, type ProjectMedia, type Technology } from './data'
@@ -43,51 +43,55 @@ function TechnologyBadge({ technology }: { technology: Technology }) {
   return <span className="technology-badge"><Icon aria-hidden="true" />{technology.name}</span>
 }
 
-function ProjectMockup({ project }: { project: Project }) {
-  const id = useId()
-  const paint = (name: string) => 'url(#' + id + name + ')'
+function ProjectImageLightbox({ dialog, projectName, image, onClose }: {
+  dialog: RefObject<HTMLDialogElement | null>
+  projectName: string
+  image?: ProjectMedia
+  onClose: () => void
+}) {
+  const titleId = useId()
+  return <dialog
+    className="gallery-dialog"
+    ref={dialog}
+    aria-labelledby={titleId}
+    onClose={onClose}
+    onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}
+  >
+    <div className="gallery-dialog-content">
+      <header className="gallery-dialog-header">
+        <h2 id={titleId}>{projectName}</h2>
+        <button type="button" onClick={() => dialog.current?.close()} aria-label="Cerrar captura" autoFocus><X aria-hidden="true" /></button>
+      </header>
+      {image && <img src={asset(image.src)} alt={image.alt} />}
+    </div>
+  </dialog>
+}
 
-  return <svg className="project-mockup" viewBox="0 0 310 184" role="img" aria-label={project.mainImage?.alt ?? 'Captura pendiente'}>
-    <defs>
-      <linearGradient id={id + 'rim'} x2="1" y2="1">
-        <stop stopColor="#f9f4ed" /><stop offset=".21" stopColor="#7b828a" />
-        <stop offset=".53" stopColor="#343a44" /><stop offset=".77" stopColor="#e4e8ed" />
-        <stop offset="1" stopColor="#87939f" />
-      </linearGradient>
-      <linearGradient id={id + 'glass'} x2=".8" y2="1">
-        <stop stopColor="#191b20" /><stop offset=".47" stopColor="#050609" /><stop offset="1" stopColor="#171d27" />
-      </linearGradient>
-      <linearGradient id={id + 'deck'} y2="1" x2="0">
-        <stop stopColor="#121821" /><stop offset=".55" stopColor="#58626e" /><stop offset="1" stopColor="#adb6be" />
-      </linearGradient>
-      <linearGradient id={id + 'edge'} y2="1" x2="0">
-        <stop stopColor="#f2f4f8" /><stop offset=".25" stopColor="#aab4c0" />
-        <stop offset=".65" stopColor="#5b6571" /><stop offset="1" stopColor="#202935" />
-      </linearGradient>
-      <radialGradient id={id + 'light'}>
-        <stop stopColor="#29baff" stopOpacity=".64" /><stop offset="1" stopColor="#0066ff" stopOpacity="0" />
-      </radialGradient>
-      <clipPath id={id + 'display'}>
-        <path d="M25 15 251 24 271 152 45 160Z" />
-      </clipPath>
-    </defs>
-    <ellipse cx="154" cy="169" rx="153" ry="14" fill={paint('light')} />
-    <path d="M14 14Q13 5 23 5L248 15Q256 15 258 23L279 154 40 167Z" fill={paint('glass')} stroke={paint('rim')} strokeWidth="1.8" />
-    <g clipPath={paint('display')}>
-      <foreignObject width="230" height="151" transform="matrix(.9826 .0398 .1325 .957 25 15)">
-        {project.mainImage
-          ? <img className="laptop-display" src={asset(project.mainImage.src)} alt="" loading="lazy" decoding="async" />
-          : <div className="laptop-placeholder"><Monitor aria-hidden="true" />Captura pendiente</div>}
-      </foreignObject>
-    </g>
-    <circle cx="137" cy="14" r="1.15" fill="#4d5762" />
-    <path d="M42 164 278 153 305 158 62 169Z" fill={paint('deck')} />
-    <path d="M52 165 271 155 282 157 66 167Z" fill="#10151e" />
-    <path d="M41 166 303 157Q308 157 307 160L298 164 64 173Q45 173 41 169Z" fill={paint('edge')} />
-    <path d="M42 167 302 158" fill="none" stroke="#f4f7fa" strokeOpacity=".83" strokeWidth=".7" />
-    <path d="M49 169h3m3 0h5m3-.25h5" stroke="#161d25" strokeWidth="1.45" strokeLinecap="round" />
-    <path d="m164 163 26-1-.75 1.4-23.5.9Z" fill="#6e7784" />
-  </svg>
+function ProjectPreview({ project }: { project: Project }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const button = useRef<HTMLButtonElement>(null)
+  const [open, setOpen] = useState(false)
+  const image = project.mainImage
+
+  if (!image) return <div className="project-preview project-preview--pending"><Monitor aria-hidden="true" />Captura pendiente</div>
+
+  return <div className="project-preview-container">
+    <button
+      className="project-preview"
+      ref={button}
+      type="button"
+      aria-label={'Ampliar captura de ' + project.name}
+      aria-haspopup="dialog"
+      onClick={() => {
+        setOpen(true)
+        dialog.current?.showModal()
+      }}
+    ><img src={asset(image.src)} alt={image.alt} loading="lazy" decoding="async" /></button>
+    <ProjectImageLightbox dialog={dialog} projectName={project.name} image={open ? image : undefined} onClose={() => {
+      setOpen(false)
+      button.current?.focus({ preventScroll: true })
+    }} />
+  </div>
 }
 
 function ProjectActions({ project, detail = false }: { project: Project; detail?: boolean }) {
@@ -108,7 +112,7 @@ function ProjectCard({ project }: { project: Project }) {
       <ProjectCategory project={project} />
     </header>
     <div className="project-card-body">
-      <ProjectMockup project={project} />
+      <ProjectPreview project={project} />
       <div><h4>{project.title}</h4><p>{project.summary}</p></div>
     </div>
     <ul className="project-technologies" aria-label="Tecnologías y conocimientos">
@@ -174,20 +178,24 @@ export function ProjectCatalog() {
   </section>
 }
 
-function ProjectGallery({ entries }: { entries: ProjectMedia[] }) {
+function ProjectGallery({ entries, projectName }: { entries: ProjectMedia[]; projectName: string }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const trigger = useRef<HTMLButtonElement | null>(null)
   const [selected, setSelected] = useState<ProjectMedia>()
-  function open(image: ProjectMedia) {
-    setSelected(image)
-    dialog.current?.showModal()
-  }
+
   return <section className="detail-block">
     <h2>Galería</h2>
-    {entries.length ? <ul className="detail-gallery">{entries.map(image => <li key={image.src}><button type="button" onClick={() => open(image)} aria-label={'Ampliar: ' + image.alt}><img src={asset(image.src)} alt={image.alt} loading="lazy" /><span>{image.alt}</span></button></li>)}</ul> : <p>Capturas pendientes.</p>}
-    <dialog className="gallery-dialog" ref={dialog} aria-label={selected?.alt ?? 'Captura ampliada'}>
-      <button type="button" onClick={() => dialog.current?.close()} aria-label="Cerrar captura"><X aria-hidden="true" /></button>
-      {selected && <img src={asset(selected.src)} alt={selected.alt} />}
-    </dialog>
+    {entries.length ? <ul className="detail-gallery">{entries.map(image => <li key={image.src}>
+      <button type="button" onClick={event => {
+        trigger.current = event.currentTarget
+        setSelected(image)
+        dialog.current?.showModal()
+      }} aria-label={'Ampliar: ' + image.alt}><img src={asset(image.src)} alt={image.alt} loading="lazy" /><span>{image.alt}</span></button>
+    </li>)}</ul> : <p>Capturas pendientes.</p>}
+    <ProjectImageLightbox dialog={dialog} projectName={projectName} image={selected} onClose={() => {
+      setSelected(undefined)
+      trigger.current?.focus({ preventScroll: true })
+    }} />
   </section>
 }
 
@@ -215,7 +223,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
       <a className="project-back" href="#/proyectos"><ArrowLeft aria-hidden="true" />Volver al catálogo</a>
       <SectionHeading title={project.name} description={project.title} level={1} />
       <div className="detail-intro">
-        <ProjectMockup project={project} />
+        <ProjectPreview project={project} />
         <div>
           <div className="detail-meta"><ProjectCategory project={project} /><ProjectStatus status={project.status} />{project.period && <span>{project.period}</span>}</div>
           <p>{project.description ?? project.summary}</p>
@@ -226,7 +234,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
         {blocks.map(([title, text]) => text && <section className="detail-block" key={title}><h2>{title}</h2>{typeof text === 'string' ? <p>{text}</p> : <ul>{text.map(item => <li key={item}>{item}</li>)}</ul>}</section>)}
         {!!project.technologies.length && <section className="detail-block"><h2>Stack tecnológico</h2>{Array.from(stacks).map(([group, entries]) => <div className="detail-stack" key={group}><h3>{group}</h3><ul className="project-technologies">{entries?.map(technology => <li key={technology.name}><TechnologyBadge technology={technology} /></li>)}</ul></div>)}</section>}
       </div>
-      <ProjectGallery key={slug} entries={[...(project.mainImage ? [project.mainImage] : []), ...(project.gallery ?? [])]} />
+      <ProjectGallery key={slug} projectName={project.name} entries={[...(project.mainImage ? [project.mainImage] : []), ...(project.gallery ?? [])]} />
       <nav className="detail-navigation" aria-label="Navegación entre proyectos">
         {projects[index - 1] && <a className="project-button" href={detailHref(projects[index - 1])}><ArrowLeft aria-hidden="true" />{projects[index - 1].name}</a>}
         <a className="project-button" href="#/proyectos"><LayoutGrid aria-hidden="true" />Volver a proyectos</a>
