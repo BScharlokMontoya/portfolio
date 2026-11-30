@@ -50,7 +50,10 @@ function ProjectMockup({ project }: { project: Project }) {
         ? <img src={asset(project.mainImage.src)} alt={project.mainImage.alt} loading="lazy" decoding="async" />
         : <div className="laptop-placeholder"><Monitor aria-hidden="true" />Captura pendiente</div>}
     </div>
-    <div className="laptop-base" aria-hidden="true" />
+    <div className="laptop-base" aria-hidden="true">
+      <div className="laptop-deck"><span className="laptop-keyboard" /><span className="laptop-trackpad" /></div>
+      <div className="laptop-front" />
+    </div>
   </div>
 }
 
