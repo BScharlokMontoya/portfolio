@@ -7,6 +7,7 @@ import { ExperienceSection } from './experience/ExperienceSection'
 
 const asset = (path: string) => import.meta.env.BASE_URL + path
 const futureSections = ['Formación', 'Sobre mí', 'Contacto']
+type SectionId = 'inicio' | 'proyectos' | 'tecnologias' | 'experiencia'
 
 function CvLink({ compact = false }: { compact?: boolean }) {
   return (
@@ -17,7 +18,7 @@ function CvLink({ compact = false }: { compact?: boolean }) {
   )
 }
 
-function Header({ active }: { active: 'inicio' | 'proyectos' | 'tecnologias' | 'experiencia' }) {
+function Header({ active, onExperienceClick }: { active: SectionId; onExperienceClick: () => void }) {
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
 
@@ -44,7 +45,7 @@ function Header({ active }: { active: 'inicio' | 'proyectos' | 'tecnologias' | '
           <a className={active === 'inicio' ? 'current' : undefined} href="#inicio" aria-current={active === 'inicio' ? 'location' : undefined} onClick={() => setOpen(false)}>Inicio</a>
           <a className={active === 'proyectos' ? 'current' : undefined} href="#proyectos" aria-current={active === 'proyectos' ? 'location' : undefined} onClick={() => setOpen(false)}>Proyectos</a>
           <a className={active === 'tecnologias' ? 'current' : undefined} href="#tecnologias" aria-current={active === 'tecnologias' ? 'location' : undefined} onClick={() => setOpen(false)}>Tecnologías</a>
-          <a className={active === 'experiencia' ? 'current' : undefined} href="#experiencia" aria-current={active === 'experiencia' ? 'location' : undefined} onClick={() => setOpen(false)}>Experiencia</a>
+          <a className={active === 'experiencia' ? 'current' : undefined} href="#experiencia" aria-current={active === 'experiencia' ? 'location' : undefined} onClick={() => { setOpen(false); onExperienceClick() }}>Experiencia</a>
           {futureSections.map((label) => <span key={label} aria-disabled="true" title="Disponible en una próxima fase">{label}</span>)}
         </nav>
         <CvLink compact />
@@ -71,12 +72,17 @@ function SocialLinks() {
 
 export function Portfolio() {
   const [hash, setHash] = useState(() => window.location.hash)
-  const [activeSection, setActiveSection] = useState<'inicio' | 'proyectos' | 'tecnologias' | 'experiencia'>('inicio')
+  const [activeSection, setActiveSection] = useState<SectionId>(() => window.location.hash === '#experiencia' ? 'experiencia' : 'inicio')
+  const enteringExperience = useRef(window.location.hash === '#experiencia')
   const projectPage = hash === '#/proyectos' || hash.startsWith('#/proyectos/')
   const slug = hash.startsWith('#/proyectos/') ? hash.slice('#/proyectos/'.length) : undefined
 
   useEffect(() => {
-    const onHashChange = () => setHash(window.location.hash)
+    const onHashChange = () => {
+      enteringExperience.current = window.location.hash === '#experiencia'
+      if (enteringExperience.current) setActiveSection('experiencia')
+      setHash(window.location.hash)
+    }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
@@ -106,20 +112,37 @@ export function Portfolio() {
       const headerHeight = document.querySelector('.site-header')?.clientHeight ?? 0
       const techTop = document.getElementById('tecnologias')?.getBoundingClientRect().top ?? Infinity
       const experienceTop = document.getElementById('experiencia')?.getBoundingClientRect().top ?? Infinity
+      if (enteringExperience.current && experienceTop > headerHeight + 48) return
+      enteringExperience.current = false
       setActiveSection(experienceTop <= headerHeight + 48 ? 'experiencia' : techTop <= headerHeight + 48 ? 'tecnologias' : top <= headerHeight + 48 ? 'proyectos' : 'inicio')
     }
+    const onManualScroll = () => { enteringExperience.current = false }
+    const main = document.getElementById('inicio')
+    const resizeObserver = new ResizeObserver(observeScroll)
+    if (main) resizeObserver.observe(main)
     observeScroll()
+    window.addEventListener('wheel', onManualScroll, { passive: true })
+    window.addEventListener('touchmove', onManualScroll, { passive: true })
+    window.addEventListener('keydown', onManualScroll)
     window.addEventListener('scroll', observeScroll, { passive: true })
     window.addEventListener('resize', observeScroll)
     return () => {
       window.removeEventListener('scroll', observeScroll)
       window.removeEventListener('resize', observeScroll)
+      window.removeEventListener('wheel', onManualScroll)
+      window.removeEventListener('touchmove', onManualScroll)
+      window.removeEventListener('keydown', onManualScroll)
+      resizeObserver.disconnect()
     }
   }, [projectPage])
   return (
     <>
       <a className="skip-link" href={projectPage ? hash : '#inicio'} onClick={event => { if (projectPage) { event.preventDefault(); document.getElementById('inicio')?.focus() } }}>Saltar al contenido</a>
-      <Header active={projectPage ? 'proyectos' : activeSection} />
+      <Header active={projectPage ? 'proyectos' : activeSection} onExperienceClick={() => {
+        enteringExperience.current = true
+        setActiveSection('experiencia')
+        if (hash === '#experiencia') document.getElementById('experience-heading')?.focus({ preventScroll: true })
+      }} />
       <main id="inicio" tabIndex={-1}>
         {projectPage ? (slug === undefined ? <ProjectCatalog /> : <ProjectDetail slug={slug} />) : <>
         <section className="hero" aria-labelledby="hero-title">
