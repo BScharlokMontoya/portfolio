@@ -187,6 +187,7 @@ export const projects: Project[] = [
   },
   {
     id: '07', order: 7, slug: 'backend-ecommerce', name: 'Backend para E-commerce', featured: false,
+    mainImage: { src: 'backend-ecommerce/codigo.svg', alt: 'Ilustración de código en TypeScript · NestJS' },
     category: 'académico', areas: ['Backend'],
     title: 'API de comercio electrónico', period: '2025',
     summary: 'API modular para usuarios, productos, categorías, pedidos y archivos.',
@@ -199,6 +200,7 @@ export const projects: Project[] = [
   },
   {
     id: '08', order: 8, slug: 'plataforma-peliculas', name: 'Plataforma de información de películas', featured: false,
+    mainImage: { src: 'plataforma-peliculas/codigo.svg', alt: 'Ilustración de código en JavaScript · Express' },
     category: 'académico', areas: ['Full Stack', 'Frontend', 'Backend'],
     title: 'Catálogo web de películas', period: '2024',
     summary: 'Catálogo con consulta de películas y un formulario para añadir fichas mediante una API.',
@@ -224,6 +226,7 @@ export const projects: Project[] = [
   },
   {
     id: '10', order: 10, slug: 'portafolio-profesional', name: 'Portafolio profesional', featured: false,
+    mainImage: { src: 'portafolio-profesional/codigo.svg', alt: 'Ilustración de código en React · TypeScript' },
     category: 'personal', areas: ['Frontend'],
     title: 'Portafolio web de software', status: 'development', period: '2026',
     summary: 'Presentación profesional con fichas de proyectos, catálogo filtrable y descarga de la hoja de vida.',

@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" width="760" height="510">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101f38"/><stop offset="1" stop-color="#071021"/></linearGradient></defs>
+  <rect width="760" height="510" fill="url(#bg)"/>
+  <path d="M0 93h760M92 110v303M0 429h760" stroke="#2a4264" fill="none"/>
+  <g transform="translate(45 46)"><circle r="6" fill="#65efbd"/><circle cx="21" r="6" fill="#6383a7"/><circle cx="42" r="6" fill="#314865"/></g>
+  <text x="117" y="54" fill="#d2e2f7" font-family="monospace" font-size="23" font-weight="bold">React · TypeScript</text>
+  <g font-family="monospace" font-size="21">
+    <text x="58" y="155" fill="#6c829f">01</text><text xml:space="preserve" x="110" y="155" fill="#65efbd">export function Portfolio() {</text>
+    <text x="58" y="189" fill="#6c829f">02</text><text xml:space="preserve" x="110" y="189" fill="#dae8fa">  return (</text>
+    <text x="58" y="223" fill="#6c829f">03</text><text xml:space="preserve" x="110" y="223" fill="#dae8fa">    &lt;main&gt;</text>
+    <text x="58" y="257" fill="#6c829f">04</text><text xml:space="preserve" x="110" y="257" fill="#9bdffe">      &lt;Hero /&gt;</text>
+    <text x="58" y="291" fill="#6c829f">05</text><text xml:space="preserve" x="110" y="291" fill="#dae8fa">      &lt;ProjectsSection /&gt;</text>
+    <text x="58" y="325" fill="#6c829f">06</text><text xml:space="preserve" x="110" y="325" fill="#dae8fa">    &lt;/main&gt;</text>
+    <text x="58" y="359" fill="#6c829f">07</text><text xml:space="preserve" x="110" y="359" fill="#9bdffe">  );</text>
+    <text x="58" y="393" fill="#6c829f">08</text><text xml:space="preserve" x="110" y="393" fill="#dae8fa">}</text>
+  </g>
+  <text x="46" y="476" fill="#65efbd" font-family="monospace" font-size="20" letter-spacing="1">ILUSTRACIÓN DE CÓDIGO</text>
+</svg>
