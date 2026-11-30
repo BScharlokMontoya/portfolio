@@ -3,9 +3,10 @@ import { ArrowRight, CodeXml, Download, Globe, Mail, Menu, Rocket, X } from 'luc
 import { Portrait, Waves } from './Visuals'
 import { ProjectCatalog, ProjectDetail, ProjectsSection } from './projects/Projects'
 import { TechnologySection } from './technologies/TechnologySection'
+import { ExperienceSection } from './experience/ExperienceSection'
 
 const asset = (path: string) => import.meta.env.BASE_URL + path
-const futureSections = ['Experiencia', 'Formación', 'Sobre mí', 'Contacto']
+const futureSections = ['Formación', 'Sobre mí', 'Contacto']
 
 function CvLink({ compact = false }: { compact?: boolean }) {
   return (
@@ -16,7 +17,7 @@ function CvLink({ compact = false }: { compact?: boolean }) {
   )
 }
 
-function Header({ active }: { active: 'inicio' | 'proyectos' | 'tecnologias' }) {
+function Header({ active }: { active: 'inicio' | 'proyectos' | 'tecnologias' | 'experiencia' }) {
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
 
@@ -43,6 +44,7 @@ function Header({ active }: { active: 'inicio' | 'proyectos' | 'tecnologias' }) 
           <a className={active === 'inicio' ? 'current' : undefined} href="#inicio" aria-current={active === 'inicio' ? 'location' : undefined} onClick={() => setOpen(false)}>Inicio</a>
           <a className={active === 'proyectos' ? 'current' : undefined} href="#proyectos" aria-current={active === 'proyectos' ? 'location' : undefined} onClick={() => setOpen(false)}>Proyectos</a>
           <a className={active === 'tecnologias' ? 'current' : undefined} href="#tecnologias" aria-current={active === 'tecnologias' ? 'location' : undefined} onClick={() => setOpen(false)}>Tecnologías</a>
+          <a className={active === 'experiencia' ? 'current' : undefined} href="#experiencia" aria-current={active === 'experiencia' ? 'location' : undefined} onClick={() => setOpen(false)}>Experiencia</a>
           {futureSections.map((label) => <span key={label} aria-disabled="true" title="Disponible en una próxima fase">{label}</span>)}
         </nav>
         <CvLink compact />
@@ -69,7 +71,7 @@ function SocialLinks() {
 
 export function Portfolio() {
   const [hash, setHash] = useState(() => window.location.hash)
-  const [activeSection, setActiveSection] = useState<'inicio' | 'proyectos' | 'tecnologias'>('inicio')
+  const [activeSection, setActiveSection] = useState<'inicio' | 'proyectos' | 'tecnologias' | 'experiencia'>('inicio')
   const projectPage = hash === '#/proyectos' || hash.startsWith('#/proyectos/')
   const slug = hash.startsWith('#/proyectos/') ? hash.slice('#/proyectos/'.length) : undefined
 
@@ -89,6 +91,9 @@ export function Portfolio() {
     } else if (hash === '#tecnologias') {
       document.getElementById('tecnologias')?.scrollIntoView()
       document.getElementById('tech-heading')?.focus({ preventScroll: true })
+    } else if (hash === '#experiencia') {
+      document.getElementById('experiencia')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+      document.getElementById('experience-heading')?.focus({ preventScroll: true })
     } else if (hash === '#inicio') {
       window.scrollTo(0, 0)
     }
@@ -100,7 +105,8 @@ export function Portfolio() {
       const top = document.getElementById('proyectos')?.getBoundingClientRect().top ?? Infinity
       const headerHeight = document.querySelector('.site-header')?.clientHeight ?? 0
       const techTop = document.getElementById('tecnologias')?.getBoundingClientRect().top ?? Infinity
-      setActiveSection(techTop <= headerHeight + 48 ? 'tecnologias' : top <= headerHeight + 48 ? 'proyectos' : 'inicio')
+      const experienceTop = document.getElementById('experiencia')?.getBoundingClientRect().top ?? Infinity
+      setActiveSection(experienceTop <= headerHeight + 48 ? 'experiencia' : techTop <= headerHeight + 48 ? 'tecnologias' : top <= headerHeight + 48 ? 'proyectos' : 'inicio')
     }
     observeScroll()
     window.addEventListener('scroll', observeScroll, { passive: true })
@@ -138,6 +144,7 @@ export function Portfolio() {
         </section>
         <ProjectsSection />
         <TechnologySection />
+        <ExperienceSection />
         </>}
       </main>
     </>
