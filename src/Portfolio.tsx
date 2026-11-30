@@ -4,10 +4,18 @@ import { Portrait, Waves } from './Visuals'
 import { ProjectCatalog, ProjectDetail, ProjectsSection } from './projects/Projects'
 import { TechnologySection } from './technologies/TechnologySection'
 import { ExperienceSection } from './experience/ExperienceSection'
+import { EducationSection } from './education/EducationSection'
 
 const asset = (path: string) => import.meta.env.BASE_URL + path
-const futureSections = ['Formación', 'Sobre mí', 'Contacto']
-type SectionId = 'inicio' | 'proyectos' | 'tecnologias' | 'experiencia'
+const futureSections = ['Sobre mí', 'Contacto']
+const animatedAnchors = { experiencia: 'experience-heading', formacion: 'education-heading' } as const
+type AnimatedAnchor = keyof typeof animatedAnchors
+type SectionId = 'inicio' | 'proyectos' | 'tecnologias' | AnimatedAnchor
+
+function animatedAnchor(hash: string): AnimatedAnchor | undefined {
+  if (hash === '#experiencia') return 'experiencia'
+  if (hash === '#formacion') return 'formacion'
+}
 
 function CvLink({ compact = false }: { compact?: boolean }) {
   return (
@@ -18,7 +26,7 @@ function CvLink({ compact = false }: { compact?: boolean }) {
   )
 }
 
-function Header({ active, onExperienceClick }: { active: SectionId; onExperienceClick: () => void }) {
+function Header({ active, onAnchorClick }: { active: SectionId; onAnchorClick: (id: AnimatedAnchor) => void }) {
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
 
@@ -45,7 +53,8 @@ function Header({ active, onExperienceClick }: { active: SectionId; onExperience
           <a className={active === 'inicio' ? 'current' : undefined} href="#inicio" aria-current={active === 'inicio' ? 'location' : undefined} onClick={() => setOpen(false)}>Inicio</a>
           <a className={active === 'proyectos' ? 'current' : undefined} href="#proyectos" aria-current={active === 'proyectos' ? 'location' : undefined} onClick={() => setOpen(false)}>Proyectos</a>
           <a className={active === 'tecnologias' ? 'current' : undefined} href="#tecnologias" aria-current={active === 'tecnologias' ? 'location' : undefined} onClick={() => setOpen(false)}>Tecnologías</a>
-          <a className={active === 'experiencia' ? 'current' : undefined} href="#experiencia" aria-current={active === 'experiencia' ? 'location' : undefined} onClick={() => { setOpen(false); onExperienceClick() }}>Experiencia</a>
+          <a className={active === 'experiencia' ? 'current' : undefined} href="#experiencia" aria-current={active === 'experiencia' ? 'location' : undefined} onClick={() => { setOpen(false); onAnchorClick('experiencia') }}>Experiencia</a>
+          <a className={active === 'formacion' ? 'current' : undefined} href="#formacion" aria-current={active === 'formacion' ? 'location' : undefined} onClick={() => { setOpen(false); onAnchorClick('formacion') }}>Formación</a>
           {futureSections.map((label) => <span key={label} aria-disabled="true" title="Disponible en una próxima fase">{label}</span>)}
         </nav>
         <CvLink compact />
@@ -72,15 +81,18 @@ function SocialLinks() {
 
 export function Portfolio() {
   const [hash, setHash] = useState(() => window.location.hash)
-  const [activeSection, setActiveSection] = useState<SectionId>(() => window.location.hash === '#experiencia' ? 'experiencia' : 'inicio')
-  const enteringExperience = useRef(window.location.hash === '#experiencia')
+  const [activeSection, setActiveSection] = useState<SectionId>(() => animatedAnchor(window.location.hash) ?? 'inicio')
+  const enteringAnchor = useRef(animatedAnchor(window.location.hash))
+  const hasNavigated = useRef(false)
+  const anchor = animatedAnchor(hash)
   const projectPage = hash === '#/proyectos' || hash.startsWith('#/proyectos/')
   const slug = hash.startsWith('#/proyectos/') ? hash.slice('#/proyectos/'.length) : undefined
 
   useEffect(() => {
     const onHashChange = () => {
-      enteringExperience.current = window.location.hash === '#experiencia'
-      if (enteringExperience.current) setActiveSection('experiencia')
+      hasNavigated.current = true
+      enteringAnchor.current = animatedAnchor(window.location.hash)
+      if (enteringAnchor.current) setActiveSection(enteringAnchor.current)
       setHash(window.location.hash)
     }
     window.addEventListener('hashchange', onHashChange)
@@ -97,13 +109,23 @@ export function Portfolio() {
     } else if (hash === '#tecnologias') {
       document.getElementById('tecnologias')?.scrollIntoView()
       document.getElementById('tech-heading')?.focus({ preventScroll: true })
-    } else if (hash === '#experiencia') {
-      document.getElementById('experiencia')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
-      document.getElementById('experience-heading')?.focus({ preventScroll: true })
+    } else if (anchor) {
+      const scrollToAnchor = () => {
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+        const directSectionLink = !hasNavigated.current
+        document.getElementById(anchor)?.scrollIntoView({ behavior: reduceMotion || directSectionLink ? 'instant' : 'smooth' })
+        document.getElementById(animatedAnchors[anchor])?.focus({ preventScroll: true })
+      }
+      if (document.fonts.status === 'loading') {
+        let cancelled = false
+        void document.fonts.ready.then(() => { if (!cancelled) scrollToAnchor() })
+        return () => { cancelled = true }
+      }
+      scrollToAnchor()
     } else if (hash === '#inicio') {
       window.scrollTo(0, 0)
     }
-  }, [hash, projectPage])
+  }, [hash, anchor, projectPage])
 
   useEffect(() => {
     if (projectPage) return
@@ -112,11 +134,18 @@ export function Portfolio() {
       const headerHeight = document.querySelector('.site-header')?.clientHeight ?? 0
       const techTop = document.getElementById('tecnologias')?.getBoundingClientRect().top ?? Infinity
       const experienceTop = document.getElementById('experiencia')?.getBoundingClientRect().top ?? Infinity
-      if (enteringExperience.current && experienceTop > headerHeight + 48) return
-      enteringExperience.current = false
-      setActiveSection(experienceTop <= headerHeight + 48 ? 'experiencia' : techTop <= headerHeight + 48 ? 'tecnologias' : top <= headerHeight + 48 ? 'proyectos' : 'inicio')
+      const educationTop = document.getElementById('formacion')?.getBoundingClientRect().top ?? Infinity
+      const threshold = headerHeight + 48
+      const enteringTop = enteringAnchor.current === 'formacion' ? educationTop : experienceTop
+      if (enteringAnchor.current && enteringTop > threshold) return
+      const linkedAnchor = animatedAnchor(window.location.hash)
+      const linkedThreshold = headerHeight + Math.min(320, (window.innerHeight - headerHeight) / 2)
+      const educationThreshold = linkedAnchor === 'formacion' ? linkedThreshold : threshold
+      const experienceThreshold = linkedAnchor === 'experiencia' ? linkedThreshold : threshold
+      enteringAnchor.current = undefined
+      setActiveSection(educationTop <= educationThreshold ? 'formacion' : experienceTop <= experienceThreshold ? 'experiencia' : techTop <= threshold ? 'tecnologias' : top <= threshold ? 'proyectos' : 'inicio')
     }
-    const onManualScroll = () => { enteringExperience.current = false }
+    const onManualScroll = () => { enteringAnchor.current = undefined }
     const main = document.getElementById('inicio')
     const resizeObserver = new ResizeObserver(observeScroll)
     if (main) resizeObserver.observe(main)
@@ -138,10 +167,10 @@ export function Portfolio() {
   return (
     <>
       <a className="skip-link" href={projectPage ? hash : '#inicio'} onClick={event => { if (projectPage) { event.preventDefault(); document.getElementById('inicio')?.focus() } }}>Saltar al contenido</a>
-      <Header active={projectPage ? 'proyectos' : activeSection} onExperienceClick={() => {
-        enteringExperience.current = true
-        setActiveSection('experiencia')
-        if (hash === '#experiencia') document.getElementById('experience-heading')?.focus({ preventScroll: true })
+      <Header active={projectPage ? 'proyectos' : activeSection} onAnchorClick={id => {
+        enteringAnchor.current = id
+        setActiveSection(id)
+        if (anchor === id) document.getElementById(animatedAnchors[id])?.focus({ preventScroll: true })
       }} />
       <main id="inicio" tabIndex={-1}>
         {projectPage ? (slug === undefined ? <ProjectCatalog /> : <ProjectDetail slug={slug} />) : <>
@@ -168,6 +197,7 @@ export function Portfolio() {
         <ProjectsSection />
         <TechnologySection />
         <ExperienceSection />
+        <EducationSection />
         </>}
       </main>
     </>
