@@ -5,16 +5,19 @@ import { ProjectCatalog, ProjectDetail, ProjectsSection } from './projects/Proje
 import { TechnologySection } from './technologies/TechnologySection'
 import { ExperienceSection } from './experience/ExperienceSection'
 import { EducationSection } from './education/EducationSection'
+import { AboutSection } from './about/AboutSection'
+import { publicIdentity, publicName } from './identity'
 
 const asset = (path: string) => import.meta.env.BASE_URL + path
-const futureSections = ['Sobre mí', 'Contacto']
-const animatedAnchors = { experiencia: 'experience-heading', formacion: 'education-heading' } as const
+const futureSections = ['Contacto']
+const animatedAnchors = { experiencia: 'experience-heading', formacion: 'education-heading', 'sobre-mi': 'about-heading' } as const
 type AnimatedAnchor = keyof typeof animatedAnchors
 type SectionId = 'inicio' | 'proyectos' | 'tecnologias' | AnimatedAnchor
 
 function animatedAnchor(hash: string): AnimatedAnchor | undefined {
   if (hash === '#experiencia') return 'experiencia'
   if (hash === '#formacion') return 'formacion'
+  if (hash === '#sobre-mi') return 'sobre-mi'
 }
 
 function CvLink({ compact = false }: { compact?: boolean }) {
@@ -45,9 +48,9 @@ function Header({ active, onAnchorClick }: { active: SectionId; onAnchorClick: (
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="brand" href="#inicio" aria-label="Brahyam Scharlok, inicio" onClick={() => setOpen(false)}>
+        <a className="brand" href="#inicio" aria-label={publicName + ', inicio'} onClick={() => setOpen(false)}>
           <img src={asset('images/bs.svg')} alt="" width="110" height="58" />
-          <span><strong>Brahyam Scharlok</strong><small>Software Developer</small></span>
+          <span><strong>{publicName}</strong><small>Software Developer</small></span>
         </a>
         <nav id="site-nav" className={open ? 'site-nav is-open' : 'site-nav'} aria-label="Navegación principal">
           <a className={active === 'inicio' ? 'current' : undefined} href="#inicio" aria-current={active === 'inicio' ? 'location' : undefined} onClick={() => setOpen(false)}>Inicio</a>
@@ -55,6 +58,7 @@ function Header({ active, onAnchorClick }: { active: SectionId; onAnchorClick: (
           <a className={active === 'tecnologias' ? 'current' : undefined} href="#tecnologias" aria-current={active === 'tecnologias' ? 'location' : undefined} onClick={() => setOpen(false)}>Tecnologías</a>
           <a className={active === 'experiencia' ? 'current' : undefined} href="#experiencia" aria-current={active === 'experiencia' ? 'location' : undefined} onClick={() => { setOpen(false); onAnchorClick('experiencia') }}>Experiencia</a>
           <a className={active === 'formacion' ? 'current' : undefined} href="#formacion" aria-current={active === 'formacion' ? 'location' : undefined} onClick={() => { setOpen(false); onAnchorClick('formacion') }}>Formación</a>
+          <a className={active === 'sobre-mi' ? 'current' : undefined} href="#sobre-mi" aria-current={active === 'sobre-mi' ? 'location' : undefined} onClick={() => { setOpen(false); onAnchorClick('sobre-mi') }}>Sobre mí</a>
           {futureSections.map((label) => <span key={label} aria-disabled="true" title="Disponible en una próxima fase">{label}</span>)}
         </nav>
         <CvLink compact />
@@ -93,6 +97,7 @@ export function Portfolio() {
       hasNavigated.current = true
       enteringAnchor.current = animatedAnchor(window.location.hash)
       if (enteringAnchor.current) setActiveSection(enteringAnchor.current)
+      else if (window.location.hash === '#inicio') setActiveSection('inicio')
       setHash(window.location.hash)
     }
     window.addEventListener('hashchange', onHashChange)
@@ -130,20 +135,19 @@ export function Portfolio() {
   useEffect(() => {
     if (projectPage) return
     const observeScroll = () => {
-      const top = document.getElementById('proyectos')?.getBoundingClientRect().top ?? Infinity
       const headerHeight = document.querySelector('.site-header')?.clientHeight ?? 0
-      const techTop = document.getElementById('tecnologias')?.getBoundingClientRect().top ?? Infinity
-      const experienceTop = document.getElementById('experiencia')?.getBoundingClientRect().top ?? Infinity
-      const educationTop = document.getElementById('formacion')?.getBoundingClientRect().top ?? Infinity
       const threshold = headerHeight + 48
-      const enteringTop = enteringAnchor.current === 'formacion' ? educationTop : experienceTop
-      if (enteringAnchor.current && enteringTop > threshold) return
+      const entering = enteringAnchor.current
+      if (entering && (document.getElementById(entering)?.getBoundingClientRect().top ?? Infinity) > threshold) return
+      enteringAnchor.current = undefined
       const linkedAnchor = animatedAnchor(window.location.hash)
       const linkedThreshold = headerHeight + Math.min(320, (window.innerHeight - headerHeight) / 2)
-      const educationThreshold = linkedAnchor === 'formacion' ? linkedThreshold : threshold
-      const experienceThreshold = linkedAnchor === 'experiencia' ? linkedThreshold : threshold
-      enteringAnchor.current = undefined
-      setActiveSection(educationTop <= educationThreshold ? 'formacion' : experienceTop <= experienceThreshold ? 'experiencia' : techTop <= threshold ? 'tecnologias' : top <= threshold ? 'proyectos' : 'inicio')
+      const sections = ['sobre-mi', 'formacion', 'experiencia', 'tecnologias', 'proyectos'] as const
+      const visible = sections.find(id => {
+        const top = document.getElementById(id)?.getBoundingClientRect().top ?? Infinity
+        return top <= (id === linkedAnchor ? linkedThreshold : threshold)
+      })
+      setActiveSection(visible ?? 'inicio')
     }
     const onManualScroll = () => { enteringAnchor.current = undefined }
     const main = document.getElementById('inicio')
@@ -179,7 +183,7 @@ export function Portfolio() {
           <div className="hero-inner">
             <div className="hero-copy">
               <p className="eyebrow"><CodeXml aria-hidden="true" /> Desarrollador de software</p>
-              <h1 id="hero-title">Brahyam<br />Scharlok <em>Montoya</em></h1>
+              <h1 id="hero-title">{publicIdentity.firstName} <em>{publicIdentity.lastName}</em></h1>
               <p className="role">Software Developer <span aria-hidden="true">/</span> <em>Full Stack</em></p>
               <p className="description">Desarrollo soluciones tecnológicas que optimizan procesos, conectan personas y generan valor real en los negocios.</p>
               <div className="actions">
@@ -198,6 +202,7 @@ export function Portfolio() {
         <TechnologySection />
         <ExperienceSection />
         <EducationSection />
+        <AboutSection />
         </>}
       </main>
     </>

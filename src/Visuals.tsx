@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { CodeXml } from 'lucide-react'
+import { publicName } from './identity'
 import { geoGraticule10, geoOrthographic, geoPath } from 'd3-geo'
 import { feature } from 'topojson-client'
 import type { GeometryCollection, Topology } from 'topojson-specification'
@@ -73,7 +74,7 @@ export function Portrait() {
         <path className="code-badge" d="M840 25 H950 Q959 25 966 33 L995 74 Q1000 81 995 89 L966 130 Q961 138 950 138 H840 Q831 138 825 130 L795 88 Q790 80 796 72 L825 33 Q831 25 840 25Z" fill="#06162c" stroke="#00d9ff" strokeWidth="2.3" />
       </svg>
       <CodeXml className="code-symbol" aria-hidden="true" strokeWidth={2.35} />
-      <span className="sr-only" role="img" aria-label="Retrato profesional de Brahyam Scharlok Montoya" />
+      <span className="sr-only" role="img" aria-label={'Retrato profesional de ' + publicName} />
     </div>
   )
 }

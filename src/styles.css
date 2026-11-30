@@ -74,7 +74,7 @@ main { scroll-margin-top: var(--header-height); }
   align-items: start;
 }
 
-.hero-copy { z-index: 1; min-width: 0; }
+.hero-copy { z-index: 1; min-width: 0; align-self: center; }
 .eyebrow { display: flex; align-items: center; gap: .5em; width: min(95%, 100%); margin: 0 0 .79em; font-size: clamp(15px, 1.42vw, 29px); font-weight: 800; color: var(--cyan); text-transform: uppercase; letter-spacing: .036em; white-space: nowrap; }
 .eyebrow svg { width: 1.6em; height: 1.6em; flex: none; }
 .eyebrow::after { content: ""; flex: 1; height: 2px; margin-left: .12em; background: var(--cyan); }
