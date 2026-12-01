@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-01T04:34:41.527Z",
+  "site": "https://bscharlokmontoya.github.io/portfolio/",
+  "commit": "7463bb7",
+  "checks": {
+    "initialHtmlMetadata": true,
+    "builtResources": 94,
+    "resourcesHttp200": true,
+    "cv": {
+      "url": "https://bscharlokmontoya.github.io/portfolio/documents/Brahyam_Scharlok_CV.pdf?v=20261130",
+      "contentType": "application/pdf",
+      "bytes": 74200,
+      "sha256": "c418af6bf9344defcf5f69641ce3831222bf3e1563ac567c07a24515f6a300c2",
+      "matchesSuppliedFile": true
+    },
+    "cacheBustedCvLink": true,
+    "formspreeConfiguredInProductionBundle": true,
+    "contactLinksInProductionBundle": true,
+    "realFormSubmission": false
+  }
+}
