@@ -1,5 +1,5 @@
 .section-dots { display: none; }
-@media (min-width: 1920px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 1440px) and (hover: hover) and (pointer: fine) {
   .section-dots {
     position: fixed; top: 50%; left: 9px; translate: 0 -50%;
     z-index: 8; display: grid; gap: 3px;
@@ -25,6 +25,10 @@
     transition: opacity 180ms, translate 180ms;
   }
   .section-dots a:is(:hover, :focus-visible) .section-dot-label { opacity: 1; translate: 0; }
+}
+@media (1440px <= width < 1920px) and (hover: hover) and (pointer: fine) {
+  .section-dots { left: 0; }
+  .section-dots a { width: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .section-dot, .section-dot-label { transition: none; }
