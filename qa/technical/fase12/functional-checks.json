@@ -1,0 +1,66 @@
+{
+  "base": "http://127.0.0.1:4176/portfolio/",
+  "productionPreview": true,
+  "checks": [
+    {
+      "name": "built-page-and-initial-seo",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "title": "Brahyam Scharlok | Software Developer & Full Stack"
+      }
+    },
+    {
+      "name": "published-build-asset-routes",
+      "passed": true,
+      "detail": [
+        {
+          "path": "sitemap.xml",
+          "status": 200,
+          "contentType": "text/xml"
+        },
+        {
+          "path": "robots.txt",
+          "status": 200,
+          "contentType": "text/plain"
+        },
+        {
+          "path": "images/bs.svg",
+          "status": 200,
+          "contentType": "image/svg+xml"
+        },
+        {
+          "path": "images/favicon-32.png",
+          "status": 200,
+          "contentType": "image/png"
+        },
+        {
+          "path": "images/apple-touch-icon.png",
+          "status": 200,
+          "contentType": "image/png"
+        },
+        {
+          "path": "images/og-brahyam-scharlok.png",
+          "status": 200,
+          "contentType": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "formspree-preserved-with-intercepted-success",
+      "passed": true,
+      "detail": {
+        "url": "https://formspree.io/f/xbgovwlk",
+        "method": "POST",
+        "accept": "application/json",
+        "realSubmission": false,
+        "fieldsCleared": true
+      }
+    },
+    {
+      "name": "browser-errors",
+      "passed": true,
+      "detail": []
+    }
+  ]
+}

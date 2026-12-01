@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-01T04:11:08.060Z",
+  "site": "https://bscharlokmontoya.github.io/portfolio/",
+  "source": "dist/index.html and dist public assets",
+  "initialHtml": true,
+  "socialImageUrl": "https://bscharlokmontoya.github.io/portfolio/images/og-brahyam-scharlok.png",
+  "assets": {
+    "social": {
+      "width": 1200,
+      "height": 630,
+      "bytes": 499864
+    },
+    "favicon": {
+      "width": 32,
+      "height": 32,
+      "bytes": 1071
+    },
+    "appleTouchIcon": {
+      "width": 180,
+      "height": 180,
+      "bytes": 10233
+    }
+  },
+  "checks": [
+    {
+      "name": "canonical-and-title",
+      "passed": true,
+      "detail": "https://bscharlokmontoya.github.io/portfolio/"
+    },
+    {
+      "name": "spanish-description-in-initial-html",
+      "passed": true,
+      "detail": "Conoce mi portafolio profesional, proyectos de desarrollo de software, tecnologías, experiencia y formación académica. Brahyam Scharlok, desarrollador Full Stack en Medellín, Colombia."
+    },
+    {
+      "name": "open-graph-and-twitter-card",
+      "passed": true,
+      "detail": "https://bscharlokmontoya.github.io/portfolio/images/og-brahyam-scharlok.png"
+    },
+    {
+      "name": "person-json-ld-in-initial-html",
+      "passed": true,
+      "detail": "Person"
+    },
+    {
+      "name": "sitemap-and-robots-build-output",
+      "passed": true,
+      "detail": {
+        "sitemapUrl": "https://bscharlokmontoya.github.io/portfolio/sitemap.xml",
+        "robotsSubpath": "https://bscharlokmontoya.github.io/portfolio/robots.txt"
+      }
+    },
+    {
+      "name": "favicon-formats",
+      "passed": true,
+      "detail": {
+        "sizes": [
+          "32x32",
+          "180x180"
+        ],
+        "sourceMonogram": "public/images/bs.svg"
+      }
+    }
+  ]
+}
