@@ -10,11 +10,11 @@ import { publicIdentity, publicName } from './identity'
 import { ContactSection } from './contact/ContactSection'
 import { Footer } from './contact/Footer'
 import { contactLinks } from './contact/channels'
+import { SectionDotNavigation, type SectionId } from './navigation/SectionDotNavigation'
 
 const asset = (path: string) => import.meta.env.BASE_URL + path
 const animatedAnchors = { experiencia: 'experience-heading', formacion: 'education-heading', 'sobre-mi': 'about-heading', contacto: 'contact-heading' } as const
 type AnimatedAnchor = keyof typeof animatedAnchors
-type SectionId = 'inicio' | 'proyectos' | 'tecnologias' | AnimatedAnchor
 
 function animatedAnchor(hash: string): AnimatedAnchor | undefined {
   if (hash === '#experiencia') return 'experiencia'
@@ -108,14 +108,15 @@ export function Portfolio() {
   }, [])
 
   useEffect(() => {
+    const scrollBehavior = !hasNavigated.current || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
     if (projectPage) {
       window.scrollTo(0, 0)
       document.getElementById('project-heading')?.focus({ preventScroll: true })
     } else if (hash === '#proyectos') {
-      document.getElementById('proyectos')?.scrollIntoView()
+      document.getElementById('proyectos')?.scrollIntoView({ behavior: scrollBehavior })
       document.getElementById('project-heading')?.focus({ preventScroll: true })
     } else if (hash === '#tecnologias') {
-      document.getElementById('tecnologias')?.scrollIntoView()
+      document.getElementById('tecnologias')?.scrollIntoView({ behavior: scrollBehavior })
       document.getElementById('tech-heading')?.focus({ preventScroll: true })
     } else if (anchor) {
       const scrollToAnchor = () => {
@@ -131,7 +132,7 @@ export function Portfolio() {
       }
       scrollToAnchor()
     } else if (hash === '#inicio') {
-      window.scrollTo(0, 0)
+      window.scrollTo({ top: 0, behavior: scrollBehavior })
     }
   }, [hash, anchor, projectPage])
 
@@ -140,6 +141,11 @@ export function Portfolio() {
     const observeScroll = () => {
       const headerHeight = document.querySelector('.site-header')?.clientHeight ?? 0
       const threshold = headerHeight + 48
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        enteringAnchor.current = undefined
+        setActiveSection('contacto')
+        return
+      }
       const entering = enteringAnchor.current
       if (entering && (document.getElementById(entering)?.getBoundingClientRect().top ?? Infinity) > threshold) return
       enteringAnchor.current = undefined
@@ -179,6 +185,7 @@ export function Portfolio() {
         setActiveSection(id)
         if (anchor === id) document.getElementById(animatedAnchors[id])?.focus({ preventScroll: true })
       }} />
+      {!projectPage && <SectionDotNavigation active={activeSection} />}
       <main id="inicio" tabIndex={-1}>
         {projectPage ? (slug === undefined ? <ProjectCatalog /> : <ProjectDetail slug={slug} />) : <>
         <section className="hero" aria-labelledby="hero-title">
