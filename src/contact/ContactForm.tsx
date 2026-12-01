@@ -4,6 +4,7 @@ import { contactLinks } from './channels'
 
 const endpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT?.trim() ?? ''
 const configured = /^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(endpoint)
+const successMessage = '¡Mensaje enviado correctamente! Gracias por contactarme. Te responderé lo antes posible.'
 const reasons = ['Oportunidad laboral', 'Proyecto de desarrollo de software', 'Colaboración profesional', 'Propuesta de negocio', 'Consulta general', 'Otro']
 
 export function ContactForm() {
@@ -36,17 +37,11 @@ export function ContactForm() {
       if (response.ok && result?.ok === true) {
         form.reset()
         setState('success')
-        setFeedback('Tu mensaje fue recibido. Gracias por escribir.')
       } else {
         setState('error')
-        const details = Array.isArray(result?.errors)
-          ? result.errors.flatMap((error: { message?: unknown } | null) => typeof error?.message === 'string' ? [error.message] : []).join(' ')
-          : ''
-        setFeedback(response.status === 429 ? 'Espera un momento antes de volver a enviar.' : details || 'El servicio no confirmó el envío. Revisa tus datos o vuelve a intentarlo.')
       }
     } catch {
       setState('error')
-      setFeedback('No se pudo confirmar el envío. Revisa tu conexión o usa los canales de contacto directo.')
     } finally {
       sending.current = false
     }
@@ -69,8 +64,10 @@ export function ContactForm() {
       </button>
     </fieldset>
     {!configured && <p id="contact-setup">El formulario aún no está configurado. Puedes escribirme por <a href={contactLinks.email}>correo</a> o <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p>}
-    <div role="status">{state === 'sending' ? 'Enviando tu mensaje…' : state === 'success' ? feedback : null}</div>
-    {state === 'error' && <p role="alert">{feedback}</p>}
+    <div role="status">{state === 'sending' ? 'Enviando tu mensaje...' : state === 'success' ? successMessage : null}</div>
+    {state === 'error' && <p role="alert">{feedback || <>
+      No fue posible enviar tu mensaje. Inténtalo nuevamente o contáctame directamente por <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+    </>}</p>}
     <p className="contact-availability">Abierto a nuevas oportunidades profesionales.</p>
   </form>
 }
