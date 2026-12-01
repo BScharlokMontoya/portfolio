@@ -51,7 +51,7 @@ function Header({ active, onAnchorClick }: { active: SectionId; onAnchorClick: (
   return (
     <header className="site-header">
       <div className="header-inner">
-        <a className="brand" href="#inicio" aria-label={publicName + ', inicio'} onClick={() => setOpen(false)}>
+        <a className="brand" href="#inicio" onClick={() => setOpen(false)}>
           <img src={asset('images/bs.svg')} alt="" width="110" height="58" />
           <span><strong>{publicName}</strong><small>Software Developer</small></span>
         </a>
@@ -79,7 +79,7 @@ function SocialLinks() {
       <a href={contactLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 .17 1.66 1.4 3.27.72.1-.73.39-1.23.71-1.51-2.5-.29-5.12-1.25-5.12-5.55 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.74 10.74 0 0 1 5.61 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.31-2.63 5.26-5.14 5.54.4.35.76 1.04.76 2.08v3.32c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
       </a>
-      <a href={contactLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span className="linkedin" aria-hidden="true">in</span></a>
+      <a href={contactLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="in, LinkedIn"><span className="linkedin" aria-hidden="true">in</span></a>
       <a href={contactLinks.email} aria-label="Correo electrónico"><Mail aria-hidden="true" /></a>
       <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><Globe aria-hidden="true" /></a>
     </div>

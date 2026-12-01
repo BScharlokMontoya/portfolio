@@ -20,7 +20,7 @@ function linkTarget(href: string) {
 export function ContactSocialLinks() {
   return <div className="contact-socials">
     {[channels[1], channels[2], channels[3], channels[0]].map(({ id, name, icon, href }) =>
-      href && <a key={id} href={href} aria-label={name} {...linkTarget(href)}><span aria-hidden="true">{icon}</span></a>)}
+      href && <a key={id} href={href} aria-label={id === 'linkedin' ? 'in, LinkedIn' : name} {...linkTarget(href)}><span aria-hidden="true">{icon}</span></a>)}
   </div>
 }
 
@@ -72,7 +72,7 @@ export function ContactSection() {
               cancelClose()
               closeTimer.current = window.setTimeout(() => setActive(current => current === id ? null : current), 150)
             }}>
-            <button type="button" className="contact-bubble" aria-label={name} aria-controls={'channel-' + id}
+            <button type="button" className="contact-bubble" aria-label={id === 'linkedin' ? 'in, LinkedIn' : name} aria-controls={'channel-' + id}
               aria-expanded={expanded} onFocus={event => {
                 if (!restoringFocus.current && (keyboard.current || event.currentTarget.matches(':focus-visible'))) open(id)
               }}
