@@ -25,3 +25,11 @@ Los proyectos se editan en `src/projects/data.ts`. Para incorporar una imagen, g
 | Otros proyectos | `PM4BE-BScharlokMontoya`, `PM2-BScharlokMontoya`, `proyecto_gestion_profesoral1` y este repositorio | Código y dependencias de los cuatro proyectos de catálogo. Captura de acceso público para Gestión Profesoral. |
 
 Las capturas se obtuvieron de interfaces reales y de evidencia original de los proyectos. Las tarjetas muestran capturas frontales con marcos cian y una vista ampliada. Los proyectos de catálogo sin captura muestran un espacio reservado.
+# Activar el formulario de contacto
+
+1. Crea un formulario en Formspree y configura y verifica `brahyammontoya@hotmail.com` como correo de destino.
+2. Copia el endpoint oficial de la pestaña **Integration**. Crea `.env.local` a partir de `.env.example` y pega el endpoint en `VITE_CONTACT_FORM_ENDPOINT`. Reinicia Vite.
+3. Envía un mensaje de prueba y confirma que aparece en Formspree y llega al correo.
+4. Cuando se apruebe una publicación, incluye la misma variable pública en el entorno que ejecuta `npm run build` para GitHub Pages. Vite incorpora su valor al compilar.
+
+El endpoint tiene el formato `https://formspree.io/f/<id>`. El formulario usa el campo oculto `_gotcha` para el filtro contra spam. Mientras falte el endpoint, se muestran los accesos directos por correo y WhatsApp.

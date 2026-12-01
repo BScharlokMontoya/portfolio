@@ -7,10 +7,12 @@ import { ExperienceSection } from './experience/ExperienceSection'
 import { EducationSection } from './education/EducationSection'
 import { AboutSection } from './about/AboutSection'
 import { publicIdentity, publicName } from './identity'
+import { ContactSection } from './contact/ContactSection'
+import { Footer } from './contact/Footer'
+import { contactLinks } from './contact/channels'
 
 const asset = (path: string) => import.meta.env.BASE_URL + path
-const futureSections = ['Contacto']
-const animatedAnchors = { experiencia: 'experience-heading', formacion: 'education-heading', 'sobre-mi': 'about-heading' } as const
+const animatedAnchors = { experiencia: 'experience-heading', formacion: 'education-heading', 'sobre-mi': 'about-heading', contacto: 'contact-heading' } as const
 type AnimatedAnchor = keyof typeof animatedAnchors
 type SectionId = 'inicio' | 'proyectos' | 'tecnologias' | AnimatedAnchor
 
@@ -18,6 +20,7 @@ function animatedAnchor(hash: string): AnimatedAnchor | undefined {
   if (hash === '#experiencia') return 'experiencia'
   if (hash === '#formacion') return 'formacion'
   if (hash === '#sobre-mi') return 'sobre-mi'
+  if (hash === '#contacto') return 'contacto'
 }
 
 function CvLink({ compact = false }: { compact?: boolean }) {
@@ -59,7 +62,7 @@ function Header({ active, onAnchorClick }: { active: SectionId; onAnchorClick: (
           <a className={active === 'experiencia' ? 'current' : undefined} href="#experiencia" aria-current={active === 'experiencia' ? 'location' : undefined} onClick={() => { setOpen(false); onAnchorClick('experiencia') }}>Experiencia</a>
           <a className={active === 'formacion' ? 'current' : undefined} href="#formacion" aria-current={active === 'formacion' ? 'location' : undefined} onClick={() => { setOpen(false); onAnchorClick('formacion') }}>Formación</a>
           <a className={active === 'sobre-mi' ? 'current' : undefined} href="#sobre-mi" aria-current={active === 'sobre-mi' ? 'location' : undefined} onClick={() => { setOpen(false); onAnchorClick('sobre-mi') }}>Sobre mí</a>
-          {futureSections.map((label) => <span key={label} aria-disabled="true" title="Disponible en una próxima fase">{label}</span>)}
+          <a className={active === 'contacto' ? 'current' : undefined} href="#contacto" aria-current={active === 'contacto' ? 'location' : undefined} onClick={() => { setOpen(false); onAnchorClick('contacto') }}>Contacto</a>
         </nav>
         <CvLink compact />
         <button className="menu-toggle" ref={button} type="button" aria-expanded={open} aria-controls="site-nav" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} onClick={() => setOpen(!open)}>
@@ -73,12 +76,12 @@ function Header({ active, onAnchorClick }: { active: SectionId; onAnchorClick: (
 function SocialLinks() {
   return (
     <div className="socials" aria-label="Perfiles y contacto">
-      <a href="https://github.com/BScharlokMontoya" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <a href={contactLinks.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.72 1.16 1.72 1.16 1 .17 1.66 1.4 3.27.72.1-.73.39-1.23.71-1.51-2.5-.29-5.12-1.25-5.12-5.55 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.15a10.74 10.74 0 0 1 5.61 0c2.13-1.45 3.08-1.15 3.08-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.8 1.16 3.03 0 4.31-2.63 5.26-5.14 5.54.4.35.76 1.04.76 2.08v3.32c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>
       </a>
-      <a href="https://www.linkedin.com/in/brahyam-montoya-14340452/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span className="linkedin" aria-hidden="true">in</span></a>
-      <a href="mailto:brahyammontoya@hotmail.com" aria-label="Correo electrónico"><Mail aria-hidden="true" /></a>
-      <a href="https://wa.me/573012283289" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><Globe aria-hidden="true" /></a>
+      <a href={contactLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><span className="linkedin" aria-hidden="true">in</span></a>
+      <a href={contactLinks.email} aria-label="Correo electrónico"><Mail aria-hidden="true" /></a>
+      <a href={contactLinks.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><Globe aria-hidden="true" /></a>
     </div>
   )
 }
@@ -142,7 +145,7 @@ export function Portfolio() {
       enteringAnchor.current = undefined
       const linkedAnchor = animatedAnchor(window.location.hash)
       const linkedThreshold = headerHeight + Math.min(320, (window.innerHeight - headerHeight) / 2)
-      const sections = ['sobre-mi', 'formacion', 'experiencia', 'tecnologias', 'proyectos'] as const
+      const sections = ['contacto', 'sobre-mi', 'formacion', 'experiencia', 'tecnologias', 'proyectos'] as const
       const visible = sections.find(id => {
         const top = document.getElementById(id)?.getBoundingClientRect().top ?? Infinity
         return top <= (id === linkedAnchor ? linkedThreshold : threshold)
@@ -203,8 +206,16 @@ export function Portfolio() {
         <ExperienceSection />
         <EducationSection />
         <AboutSection />
+        <ContactSection />
         </>}
       </main>
+      {!projectPage && <Footer onContactClick={() => {
+        setActiveSection('contacto')
+        if (anchor === 'contacto') {
+          document.getElementById('contacto')?.scrollIntoView()
+          document.getElementById('contact-heading')?.focus({ preventScroll: true })
+        }
+      }} />}
     </>
   )
 }
