@@ -1,0 +1,30 @@
+@media (max-width: 600px) {
+  .contact-section .contact-layout { --bubble: clamp(44px, 11vw, 54px); }
+  .contact-section .contact-channels {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    justify-items: center;
+    gap: .65rem .3rem;
+    width: min(100%, 23rem);
+  }
+  .contact-section .contact-channels li { display: contents; }
+  .contact-section .contact-bubble { grid-row: 1; }
+  .contact-section .contact-bubble svg { width: 1.5rem; height: 1.5rem; }
+  .contact-section .contact-bubble strong { font-size: 1.4rem; }
+  .contact-section .contact-detail {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    max-height: none;
+    margin: 0;
+    overflow: visible;
+  }
+  .contact-section .contact-detail[aria-hidden="true"] { display: none; }
+  .contact-section .contact-neck { display: none; }
+  .contact-section .contact-detail :is(a, p) {
+    margin: 0;
+    border-left: 1px solid #42e3ff;
+    border-radius: .85rem;
+  }
+  .portfolio-footer nav a { min-height: 44px; align-content: center; }
+  .portfolio-footer .footer-quote { gap: .5rem; }
+}
