@@ -83,6 +83,10 @@ export function ContactSection() {
               <span aria-hidden="true">{icon}</span>
             </button>
             <div className="contact-detail" id={'channel-' + id} aria-hidden={!expanded} inert={!expanded}>
+              <svg className="contact-neck" viewBox="0 0 28 60" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 17 C15 17 10 1 27 1 H28 V59 H27 C10 59 15 43 0 43 Z" fill="#10364c" />
+                <path d="M0 17 C15 17 10 1 27 1 H28 M0 43 C15 43 10 59 27 59 H28" fill="none" stroke="#42e3ff" vectorEffect="non-scaling-stroke" />
+              </svg>
               {href ? <a href={href} {...linkTarget(href)}><strong>{name}</strong><span>{detail}</span><ExternalLink aria-hidden="true" /></a>
                 : <p><strong>{name}</strong><span>{detail}</span></p>}
             </div>
