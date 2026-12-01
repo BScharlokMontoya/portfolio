@@ -1,0 +1,37 @@
+/* Shared reading scale. Existing display sizes and component grids stay local. */
+:root {
+  --reading-size: clamp(.875rem, 1vw, 1rem);
+  --reading-leading: 1.48;
+  --label-size: .75rem;
+  --section-intro-size: clamp(.9375rem, 1.15vw, 1.125rem);
+}
+
+.hero .description { line-height: 1.44; letter-spacing: -.015em; }
+:is(.projects-heading, .tech-heading, .experience-heading, .education-heading, .about-heading, .contact-heading) p {
+  font-size: var(--section-intro-size);
+  line-height: var(--reading-leading);
+  text-wrap: pretty;
+}
+
+:is(.project-card-body, .tech-group-heading, .tech-ecosystem, .tech-detail-heading,
+    .experience-panel-heading, .experience-bridge-heading, .institution-content,
+    .education-panel-heading, .about-intro-copy, .about-interest, .about-direction) p,
+.tech-applications li,
+:is(.education-area, .education-project) span {
+  font-size: var(--reading-size);
+  line-height: var(--reading-leading);
+}
+
+.project-card-body h4, .tech-ecosystem h4,
+:is(.education-area, .education-project) strong { line-height: 1.24; }
+.tech-chips button, .tech-detail-title > span { font-size: var(--label-size); line-height: 1.25; }
+.tech-chips button { min-height: 26px; }
+.tech-chips button:focus-visible { outline: 2px solid #a5efff; outline-offset: 2px; }
+.tech-detail-heading small { font-size: var(--label-size); }
+
+.about-panel-heading p { font-size: .8125rem; line-height: 1.4; color: #d3e5f4; }
+.contact-heading h2 { font-weight: 700; }
+.contact-form label { color: #e3effb; }
+.contact-form ::placeholder { color: #bfcee0; }
+.contact-form :is(p, [role="status"]), .portfolio-footer p { line-height: var(--reading-leading); }
+.portfolio-footer nav a { font-size: .9375rem; }
