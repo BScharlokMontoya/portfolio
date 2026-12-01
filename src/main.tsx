@@ -6,6 +6,7 @@ import { Portfolio } from './Portfolio'
 import './styles.css'
 import './portfolio-integration.css'
 import './responsive/hero.css'
+import './responsive/sections.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode><Portfolio /></StrictMode>,

@@ -1,0 +1,25 @@
+@media (max-width: 900px) {
+  .tech-section .tech-primary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tech-section .tech-connector { display: none; }
+  .tech-section .tech-filters { flex-wrap: wrap; overflow: visible; gap: .4rem; margin-inline: 0; }
+  .tech-section .tech-filters button { min-height: 44px; }
+  .tech-mobile-dialog { max-height: min(85dvh, 44rem); overscroll-behavior: contain; }
+}
+
+@media (max-width: 650px) {
+  .projects-section .project-card-body p { font-size: 1rem; }
+  .projects-section .project-card { gap: .85rem; }
+  .projects-section .project-card-body { align-items: start; }
+  .tech-section .tech-primary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tech-section .technology-tile span, .tech-section .tech-group-heading p { font-size: .875rem; }
+  .experience-section .experience-responsibilities summary { min-height: 44px; align-content: center; }
+  .education-section .education-campus-photo, .education-section .education-code-art { opacity: .2; }
+  .about-section .about-interest p { font-size: .85rem; }
+  .about-section .about-color-grid button { min-height: 58px; }
+  .about-section .about-philosophy blockquote em { white-space: normal; }
+}
+
+@media (max-width: 350px) {
+  .about-section .about-interest-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-section .about-interest { grid-template-columns: auto minmax(0, 1fr); justify-items: start; text-align: left; padding: .65rem; }
+}
