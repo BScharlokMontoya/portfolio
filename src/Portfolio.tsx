@@ -25,7 +25,7 @@ function animatedAnchor(hash: string): AnimatedAnchor | undefined {
 
 function CvLink({ compact = false }: { compact?: boolean }) {
   return (
-    <a className={compact ? 'cv-link cv-link--compact' : 'cv-link'} href={asset('documents/Brahyam_Scharlok_CV.pdf')} download="Brahyam_Scharlok_CV.pdf">
+    <a className={compact ? 'cv-link cv-link--compact' : 'cv-link'} href={asset('documents/Brahyam_Scharlok_CV.pdf?v=20261130')} download="Brahyam_Scharlok_CV.pdf">
       <Download aria-hidden="true" />
       {compact ? 'Mi CV' : 'Descargar CV'}
     </a>
