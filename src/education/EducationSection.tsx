@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { CalendarDays, Clapperboard, CodeXml, ExternalLink, GraduationCap, Layers3, MapPin, Rocket, SquareCode, Users, Wrench, type LucideIcon } from 'lucide-react'
 import { Waves } from '../Visuals'
 import { projects } from '../projects/data'
+import { projectPath } from '../navigation/routes'
 import { academicReferences } from '../technologies/data'
 import { academicAreas, academicProjects, bootcamp, otherAcademicProjects, university } from './data'
 import './education.css'
@@ -71,7 +72,7 @@ function AcademicProjectCard({ slug, institution }: { slug: string; institution:
   const Icon = projectIcons[slug] ?? SquareCode
   const content = <><Icon aria-hidden="true" /><div><strong>{source.name}</strong><span>{source.title}</span><small>{institution}{!project && ' · Sin ficha individual'}</small></div></>
   return project
-    ? <a className="education-project" href={'#/proyectos/' + slug}>{content}<ExternalLink aria-hidden="true" /></a>
+    ? <a className="education-project" href={projectPath(slug)}>{content}<ExternalLink aria-hidden="true" /></a>
     : <div className="education-project">{content}</div>
 }
 

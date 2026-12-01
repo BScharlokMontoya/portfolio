@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://bscharlokmontoya.github.io/portfolio/</loc>
-  </url>
+  <url><loc>https://bscharlokmontoya.github.io/portfolio/</loc></url>
+  <url><loc>https://bscharlokmontoya.github.io/portfolio/proyectos/</loc></url>
+  <url><loc>https://bscharlokmontoya.github.io/portfolio/proyectos/livingmax/</loc></url>
+  <url><loc>https://bscharlokmontoya.github.io/portfolio/proyectos/bytefix/</loc></url>
+  <url><loc>https://bscharlokmontoya.github.io/portfolio/proyectos/scharlok/</loc></url>
+  <url><loc>https://bscharlokmontoya.github.io/portfolio/proyectos/la-magia-es-el-amor/</loc></url>
+  <url><loc>https://bscharlokmontoya.github.io/portfolio/proyectos/elite-trading/</loc></url>
+  <url><loc>https://bscharlokmontoya.github.io/portfolio/proyectos/gestion-turnos/</loc></url>
+  <url><loc>https://bscharlokmontoya.github.io/portfolio/proyectos/backend-ecommerce/</loc></url>
+  <url><loc>https://bscharlokmontoya.github.io/portfolio/proyectos/plataforma-peliculas/</loc></url>
+  <url><loc>https://bscharlokmontoya.github.io/portfolio/proyectos/gestion-profesoral/</loc></url>
+  <url><loc>https://bscharlokmontoya.github.io/portfolio/proyectos/portafolio-profesional/</loc></url>
 </urlset>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { BarChart3, BriefcaseBusiness, CalendarDays, ChevronDown, ChevronRight, CodeXml, ExternalLink, Layers3, MapPin, Puzzle, Target } from 'lucide-react'
 import { Waves } from '../Visuals'
 import { projects } from '../projects/data'
+import { projectPath } from '../navigation/routes'
 import { experiences, journey, metrics, process, skills } from './data'
 import './experience.css'
 
@@ -43,7 +44,7 @@ function ExperienceCard({ job }: { job: typeof experiences[number] }) {
       <details className="experience-responsibilities">
         <summary>Responsabilidades <ChevronDown aria-hidden="true" /></summary>
         <ul>{job.responsibilities.map(item => <li key={item}>{item}</li>)}</ul>
-        {job.project && <a href={'#/proyectos/' + job.project}>Ver proyecto tecnológico de {job.company}<ChevronRight aria-hidden="true" /></a>}
+        {job.project && <a href={projectPath(job.project)}>Ver proyecto tecnológico de {job.company}<ChevronRight aria-hidden="true" /></a>}
       </details>
     </div>
   </article>

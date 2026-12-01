@@ -2,6 +2,7 @@ import { useRef, useState, type MouseEventHandler } from 'react'
 import { ArrowUpRight, Blocks, BrainCircuit, ChartCandlestick, Check, ChevronRight, CodeXml, Database, FlaskConical, Layers3, LayoutGrid, Monitor, Network, Server, Settings, ShieldCheck, Wrench, X } from 'lucide-react'
 import { Waves } from '../Visuals'
 import { projects } from '../projects/data'
+import { projectPath } from '../navigation/routes'
 import { academicReferences, ecosystems, engineering, filters, primary, technologies, type Filter, type Technology } from './data'
 import './technologies.css'
 
@@ -56,7 +57,7 @@ function TechnologyDetailPanel({ item }: { item: Technology }) {
         if (!reference) return null
         const content = <><CodeXml aria-hidden="true" /><span><strong>{reference.name}</strong><small>{reference.title}</small></span></>
         return <li key={id}>{project
-          ? <a href={'#/proyectos/' + project.slug}>{content}<ArrowUpRight aria-hidden="true" /></a>
+          ? <a href={projectPath(project.slug)}>{content}<ArrowUpRight aria-hidden="true" /></a>
           : <div>{content}</div>}</li>
       })}</ul>
     </div>

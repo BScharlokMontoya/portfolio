@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type RefObject } from 'react'
 import { ArrowLeft, ArrowRight, Braces, CodeXml, Database, ExternalLink, Heart, Layers3, LayoutGrid, Monitor, Plane, Play, Search, TrendingUp, Users, Wrench, X, Zap } from 'lucide-react'
 import { Waves } from '../Visuals'
 import { projects, areas, type Project, type ProjectMedia, type Technology } from './data'
+import { projectCatalogPath, projectPath, siteRoot } from '../navigation/routes'
 import './projects.css'
 
 const categories = {
@@ -15,7 +16,7 @@ const statuses = { production: 'En producción', completed: 'Finalizado', develo
 const icons = { code: Braces, data: Database, layers: Layers3, screen: Monitor, speed: Zap }
 const asset = (path: string) => import.meta.env.BASE_URL + 'projects/' + path
 const featured = projects.filter(project => project.featured)
-const detailHref = (project: Project) => '#/proyectos/' + project.slug
+const detailHref = (project: Project) => projectPath(project.slug)
 
 function SectionHeading({ title, accent, description, level = 2 }: { title: string; accent?: string; description?: string; level?: 1 | 2 }) {
   const Heading = level === 1 ? 'h1' : 'h2'
@@ -147,7 +148,7 @@ export function ProjectsSection() {
     <div className="projects-shell">
       <SectionHeading title="Proyectos" accent="Destacados" description="Una selección de proyectos empresariales, académicos y personales que reflejan mi capacidad para desarrollar soluciones tecnológicas, diseñar sistemas de información y resolver problemas reales mediante software." />
       <ProjectGrid entries={featured} />
-      <a className="project-catalog-button" href="#/proyectos"><LayoutGrid aria-hidden="true" />Ver todos los proyectos<ArrowRight aria-hidden="true" /></a>
+      <a className="project-catalog-button" href={projectCatalogPath}><LayoutGrid aria-hidden="true" />Ver todos los proyectos<ArrowRight aria-hidden="true" /></a>
     </div>
   </section>
 }
@@ -164,7 +165,7 @@ export function ProjectCatalog() {
   })
   return <section className="project-page">
     <div className="projects-shell">
-      <a className="project-back" href="#proyectos"><ArrowLeft aria-hidden="true" />Proyectos destacados</a>
+      <a className="project-back" href={siteRoot} onClick={() => sessionStorage.setItem('portfolio-section-target', 'proyectos')}><ArrowLeft aria-hidden="true" />Proyectos destacados</a>
       <SectionHeading title="Catálogo de" accent="proyectos" level={1} />
       <div className="catalog-controls">
         <div className="catalog-filters" role="group" aria-label="Área técnica">
@@ -202,7 +203,7 @@ function ProjectGallery({ entries, projectName }: { entries: ProjectMedia[]; pro
 export function ProjectDetail({ slug }: { slug: string }) {
   const index = projects.findIndex(project => project.slug === slug)
   const project = projects[index]
-  if (!project) return <section className="project-page"><div className="projects-shell"><SectionHeading title="Proyecto no encontrado" level={1} /><a className="project-back" href="#/proyectos"><ArrowLeft aria-hidden="true" />Volver al catálogo</a></div></section>
+  if (!project) return <section className="project-page"><div className="projects-shell"><SectionHeading title="Proyecto no encontrado" level={1} /><a className="project-back" href={projectCatalogPath}><ArrowLeft aria-hidden="true" />Volver al catálogo</a></div></section>
   const blocks = [
     ['Problemática', project.problem],
     ['Solución', project.solution],
@@ -220,7 +221,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
   }
   return <article className="project-page">
     <div className="projects-shell detail-shell">
-      <a className="project-back" href="#/proyectos"><ArrowLeft aria-hidden="true" />Volver al catálogo</a>
+      <a className="project-back" href={projectCatalogPath}><ArrowLeft aria-hidden="true" />Volver al catálogo</a>
       <SectionHeading title={project.name} description={project.title} level={1} />
       <div className="detail-intro">
         <ProjectPreview project={project} />
@@ -237,7 +238,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
       <ProjectGallery key={slug} projectName={project.name} entries={[...(project.mainImage ? [project.mainImage] : []), ...(project.gallery ?? [])]} />
       <nav className="detail-navigation" aria-label="Navegación entre proyectos">
         {projects[index - 1] && <a className="project-button" href={detailHref(projects[index - 1])}><ArrowLeft aria-hidden="true" />{projects[index - 1].name}</a>}
-        <a className="project-button" href="#/proyectos"><LayoutGrid aria-hidden="true" />Volver a proyectos</a>
+        <a className="project-button" href={projectCatalogPath}><LayoutGrid aria-hidden="true" />Volver a proyectos</a>
         {projects[index + 1] && <a className="project-button" href={detailHref(projects[index + 1])}>{projects[index + 1].name}<ArrowRight aria-hidden="true" /></a>}
       </nav>
     </div>
