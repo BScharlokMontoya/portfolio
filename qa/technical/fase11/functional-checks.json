@@ -1,0 +1,202 @@
+{
+  "base": "http://127.0.0.1:4176/portfolio/",
+  "date": "2026-12-01T03:57:00.574Z",
+  "productionPreview": true,
+  "checks": [
+    {
+      "name": "production-root-and-navigation",
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "title": "Brahyam Scharlok · Software Developer",
+        "nav": [
+          {
+            "text": "Inicio",
+            "href": "#inicio"
+          },
+          {
+            "text": "Proyectos",
+            "href": "#proyectos"
+          },
+          {
+            "text": "Tecnologías",
+            "href": "#tecnologias"
+          },
+          {
+            "text": "Experiencia",
+            "href": "#experiencia"
+          },
+          {
+            "text": "Formación",
+            "href": "#formacion"
+          },
+          {
+            "text": "Sobre mí",
+            "href": "#sobre-mi"
+          },
+          {
+            "text": "Contacto",
+            "href": "#contacto"
+          }
+        ]
+      }
+    },
+    {
+      "name": "keyboard-skip-link",
+      "passed": true,
+      "detail": {
+        "x": 12,
+        "y": 12,
+        "width": 172.859375,
+        "height": 48,
+        "outline": "solid"
+      }
+    },
+    {
+      "name": "project-catalog-detail-and-lightbox",
+      "passed": true,
+      "detail": {
+        "featured": 6,
+        "catalogCount": 10,
+        "detailSlug": "livingmax",
+        "lightboxKeyboardClose": true
+      }
+    },
+    {
+      "name": "technology-filter-and-detail",
+      "passed": true,
+      "detail": {
+        "selectedFilter": "Frontend",
+        "detail": "Next.js"
+      }
+    },
+    {
+      "name": "experience-navigation-and-details",
+      "passed": true,
+      "detail": {
+        "jobs": 3,
+        "currentNavigation": "Experiencia"
+      }
+    },
+    {
+      "name": "contact-destinations",
+      "passed": true,
+      "detail": [
+        {
+          "name": "Correo electrónico",
+          "href": "mailto:brahyammontoya@hotmail.com"
+        },
+        {
+          "name": "in, LinkedIn",
+          "href": "https://www.linkedin.com/in/brahyam-alexander-scharlok-montoya-14340452"
+        },
+        {
+          "name": "GitHub",
+          "href": "https://github.com/BScharlokMontoya"
+        },
+        {
+          "name": "WhatsApp",
+          "href": "https://wa.me/573046680511"
+        },
+        {
+          "name": "Ubicación",
+          "href": null
+        }
+      ]
+    },
+    {
+      "name": "contact-bubble-keyboard",
+      "passed": true,
+      "detail": {
+        "expanded": "true"
+      }
+    },
+    {
+      "name": "formspree-success-mocked",
+      "passed": true,
+      "detail": {
+        "method": "POST",
+        "accept": "application/json",
+        "url": "https://formspree.io/f/xbgovwlk",
+        "realSubmission": false,
+        "fieldsCleared": true
+      }
+    },
+    {
+      "name": "formspree-error-mocked",
+      "passed": true,
+      "detail": {
+        "fieldsPreserved": true,
+        "realSubmission": false
+      }
+    },
+    {
+      "name": "cv-download",
+      "passed": true,
+      "detail": {
+        "filename": "Brahyam_Scharlok_CV.pdf"
+      }
+    },
+    {
+      "name": "reduced-motion",
+      "passed": true,
+      "detail": {
+        "transitionDuration": "0s"
+      }
+    },
+    {
+      "name": "responsive-and-200-percent-effective-width",
+      "passed": true,
+      "detail": [
+        {
+          "viewport": 1920,
+          "document": 1920,
+          "overflow": 0
+        },
+        {
+          "viewport": 1440,
+          "document": 1440,
+          "overflow": 0
+        },
+        {
+          "viewport": 1024,
+          "document": 1024,
+          "overflow": 0
+        },
+        {
+          "viewport": 960,
+          "document": 960,
+          "overflow": 0
+        },
+        {
+          "viewport": 768,
+          "document": 768,
+          "overflow": 0
+        },
+        {
+          "viewport": 390,
+          "document": 390,
+          "overflow": 0
+        },
+        {
+          "viewport": 320,
+          "document": 320,
+          "overflow": 0
+        }
+      ]
+    },
+    {
+      "name": "browser-errors",
+      "passed": true,
+      "detail": {
+        "unexpected": [],
+        "expectedMockFailure": [
+          "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+        ]
+      }
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  ]
+}
