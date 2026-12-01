@@ -27,3 +27,13 @@
   > :is(.projects-wave, .tech-wave, .experience-wave, .education-wave, .about-wave) > .waves {
   mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
+
+/* Let the Hero composition determine its height instead of filling the viewport. */
+#inicio > .hero { min-height: var(--composition-height); }
+@media (max-width: 1050px) {
+  #inicio > .hero { min-height: 0; }
+}
+
+#inicio > #proyectos { padding-top: clamp(1.15rem, 1.7vw, 1.8rem); padding-bottom: clamp(1.8rem, 3vw, 3.1rem); }
+#inicio > :is(#tecnologias, #experiencia, #formacion) { padding-bottom: clamp(2rem, 3.6vw, 4rem); }
+#inicio > #contacto { padding-top: clamp(1.75rem, 3vw, 3.5rem); }
