@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bscharlokmontoya.github.io/portfolio/sitemap.xml
