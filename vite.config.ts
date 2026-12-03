@@ -29,13 +29,13 @@ function staticProjectPages(): Plugin {
           path: 'proyectos/',
           title: 'Proyectos de Brahyam Scharlok | Software Developer',
           description: 'Explora proyectos de desarrollo de software, aplicaciones web y soluciones tecnológicas de Brahyam Scharlok.',
-          image: new URL('images/og-brahyam-scharlok-v2.jpg', siteUrl).href,
+          image: new URL('images/og-brahyam-scharlok-v3.png', siteUrl).href,
           imageAlt: 'Brahyam Scharlok, Software Developer Full Stack',
         },
         ...projects.map(project => {
           const imagePath = project.mainImage && /\.(?:webp|png|jpe?g)$/i.test(project.mainImage.src)
             ? `projects/${project.mainImage.src}`
-            : 'images/og-brahyam-scharlok-v2.jpg'
+            : 'images/og-brahyam-scharlok-v3.png'
           return {
             path: `proyectos/${project.slug}/`,
             title: `${project.name} | Brahyam Scharlok — ${project.title}`,
@@ -61,9 +61,9 @@ function staticProjectPages(): Plugin {
         html = setMeta(html, 'name', 'twitter:description', page.description)
         html = setMeta(html, 'name', 'twitter:image', page.image)
         html = setMeta(html, 'name', 'twitter:image:alt', page.imageAlt)
-        const isPortfolioPreview = page.image.endsWith('/images/og-brahyam-scharlok-v2.jpg')
+        const isPortfolioPreview = page.image.endsWith('/images/og-brahyam-scharlok-v3.png')
         if (isPortfolioPreview) {
-          html = setMeta(html, 'property', 'og:image:type', 'image/jpeg')
+          html = setMeta(html, 'property', 'og:image:type', 'image/png')
         } else {
           html = html.replace(/\s*<meta property="og:image:(?:width|height|type)" content="[^"]*" \/>\n/g, '\n')
         }
