@@ -39,7 +39,7 @@ assert.equal(person.name, 'Brahyam Scharlok')
 assert.equal(person.url, site)
 assert.deepEqual(person.sameAs, [
   'https://github.com/BScharlokMontoya',
-  'https://www.linkedin.com/in/brahyam-alexander-scharlok-montoya-14340452',
+  'https://www.linkedin.com/in/brahyamscharlok/',
 ])
 assert.ok(sitemap.includes('<loc>' + site + '</loc>'))
 assert.match(robots, /Sitemap:\s*https:\/\/bscharlokmontoya\.github\.io\/portfolio\/sitemap\.xml/)

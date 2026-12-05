@@ -68,7 +68,7 @@ async function main() {
   assert.ok(bundle.includes('https://formspree.io/f/xbgovwlk'), 'Formspree endpoint should be present in the production bundle')
   assert.ok(bundle.includes('mailto:brahyammontoya@hotmail.com'))
   assert.ok(bundle.includes('https://github.com/BScharlokMontoya'))
-  assert.ok(bundle.includes('https://www.linkedin.com/in/brahyam-alexander-scharlok-montoya-14340452'))
+  assert.ok(bundle.includes('https://www.linkedin.com/in/brahyamscharlok/'))
   assert.ok(bundle.includes('https://wa.me/573046680511'))
 
   const cvPath = path.join(dist, 'documents', 'Brahyam_Scharlok_CV.pdf')
