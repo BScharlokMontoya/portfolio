@@ -65,7 +65,7 @@ function staticProjectPages(): Plugin {
         if (isPortfolioPreview) {
           html = setMeta(html, 'property', 'og:image:type', 'image/jpeg')
         } else {
-          html = html.replace(/\s*<meta property="og:image:(?:width|height|type)" content="[^"]*" \/>\n/g, '\n')
+          html = html.replace(/^[ \t]*<meta property="og:image:(?:width|height|type)" content="[^"]*" \/>[ \t]*\r?\n/gm, '')
         }
         this.emitFile({ type: 'asset', fileName: `${page.path}index.html`, source: html })
       }
